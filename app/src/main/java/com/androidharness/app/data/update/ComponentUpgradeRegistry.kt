@@ -104,7 +104,7 @@ object ComponentUpgradeRegistry {
         UpgradableComponentSpec(
             id = "headroom",
             displayName = "Headroom (SmartCrusher + CCR)",
-            upgradeCommand = "pipx upgrade headroom-ai || \"$VENV/bin/pip\" install -U headroom-ai",
+            upgradeCommand = "pipx upgrade headroom-ai || \"\$VENV/bin/pip\" install -U headroom-ai",
             smokeCheckCommand = "headroom --version",
             versionFlag = "--version",
         ),
@@ -118,14 +118,14 @@ object ComponentUpgradeRegistry {
         UpgradableComponentSpec(
             id = "scrapling",
             displayName = "Scrapling",
-            upgradeCommand = "\"$VENV/bin/pip\" install -U \"scrapling[fetchers]\"",
+            upgradeCommand = "\"\$VENV/bin/pip\" install -U \"scrapling[fetchers]\"",
             smokeCheckCommand = "python3 -c \"import scrapling.fetchers; print('ok')\"",
             versionFlag = "--version",
         ),
         UpgradableComponentSpec(
             id = "searxng",
             displayName = "SearXNG (pip venv, no Docker)",
-            upgradeCommand = "git -C \"$SEARX_ROOT/searxng-src\" pull --ff-only && \"$SEARX_VENV/bin/pip\" install --no-build-isolation -e \"$SEARX_ROOT/searxng-src\"",
+            upgradeCommand = "git -C \"\$SEARX_ROOT/searxng-src\" pull --ff-only && \"\$SEARX_VENV/bin/pip\" install --no-build-isolation -e \"\$SEARX_ROOT/searxng-src\"",
             smokeCheckCommand = "python3 -c \"import searx.webapp; print('ok')\"",
             versionFlag = "--version",
         ),
