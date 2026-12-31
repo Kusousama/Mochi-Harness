@@ -16,11 +16,6 @@
       "description": "Sor, araştır, dosya ekle ve konuşmaları kendine özel hale getir."
     },
     {
-      "id": "local",
-      "title": "Yerel modeller",
-      "description": "Desteklenen modelleri kendi cihazınıza indirin ve çalıştırın."
-    },
-    {
       "id": "code",
       "title": "Kod ve projeler",
       "description": "Dosyalarla, komutlarla, değişikliklerle ve proje kontrolleriyle çalışın."
@@ -775,7 +770,6 @@
       ],
       "related": [
         "add-provider",
-        "local-download",
         "key-controls"
       ],
       "actions": [
@@ -891,7 +885,6 @@
       ],
       "related": [
         "planning-fallback",
-        "local-limits",
         "usage"
       ],
       "actions": [
@@ -1858,413 +1851,6 @@
       ],
       "keywords": "",
       "example": "Uygulamayı karanlık moda geçirin ve bana nelerin değiştiğini gösterin."
-    },
-    {
-      "id": "local-download",
-      "category": "local",
-      "title": "Yerel bir model seçin ve indirin",
-      "summary": "Telefonunuzun çalışabileceği alana sahip bir modelle başlayın.",
-      "location": "Ayarlar → Yerel modeller → Keşfet'i seçin.",
-      "before": [
-        "Desteklenen bir cihaz mimarisi, yeterli miktarda ücretsiz depolama alanı ve kullanılabilir RAM.",
-        "İlk indirme için internet erişimi."
-      ],
-      "steps": [
-        {
-          "title": "Cihazınızı kontrol edin",
-          "body": "Yerel model cihaz bilgilerini açın ve bellek/depolama tahminlerini okuyun. Daha küçük bir nicelenmiş modeli denemek, mevcut en büyük indirme işleminden daha kolaydır."
-        },
-        {
-          "title": "Göz At Keşfet",
-          "body": "Önerilen modelleri veya Hugging Face aramasını kullanın. Formatı seçin ve model ayrıntılarını, lisansı, tahmini kaynakları ve uyumluluk bildirimlerini okuyun."
-        },
-        {
-          "title": "İndirin ve bekleyin",
-          "body": "Devam etmek istiyorsanız indirmeyi başlatın ve kaynak bildirimini kabul edin. Modellerim'de takip edin. Duraklatılmış bir aktarım devam ettirilebilir; onu attığınızda kısmi dosyaları da kaldırılır."
-        },
-        {
-          "title": "Bir konuşma için yükleyin",
-          "body": "Kurulumdan sonra modelin seçme/yükleme eylemini kullanın. Yüklemenin bitmesini bekleyin, ardından görüşmede yerel modeli seçin ve kısa bir mesaj gönderin."
-        }
-      ],
-      "outcome": "Model, Modellerim'de görünür ve yüklendikten sonra yerel olarak yanıt verebilir.",
-      "limits": [
-        "Yüklenen dosyaların yine de belleğe yüklenmesi gerekir. İndirme boyutu tek başına size gereken RAM'yi söylemez.",
-        "Yerel çıkarım kurulumdan sonra çevrimdışı çalışabilir ancak web araması, indirmeler, harici sağlayıcılar ve bağlı hizmetlerin yine de kendi bağlantılarına ihtiyacı vardır."
-      ],
-      "fixes": [
-        {
-          "problem": "Model indiriliyor ancak yüklenemiyor",
-          "solution": "Bellek ağırlıklı uygulamaları kapatın, bağlam/yanıt sınırlarını azaltın veya daha küçük, uyumlu bir model seçin. Tekrar tekrar denemek yerine kaynak uyarısını okuyun."
-        }
-      ],
-      "related": [
-        "local-link",
-        "local-files",
-        "local-limits",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Yerel modelleri keşfedin"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelCatalog.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-link",
-      "category": "local",
-      "title": "Hugging Face bağlantısından model ekleme",
-      "summary": "Önerilerde bulunmayan uyumlu bir modeli içe aktarın.",
-      "location": "Ayarlar → Yerel modeller → Keşfet → model bağlantısı ekle.",
-      "before": [
-        "Kamu tarafından desteklenen bir model/depo bağlantısı ve lisansı.",
-        "İndirmeler ve dönüştürme çalışma dosyaları için yeterli alan."
-      ],
-      "steps": [
-        {
-          "title": "Önce formatı seçin",
-          "body": "Uyumlu nicelenmiş GGUF modeli için GGUF'yi seçin. Safetensors'yi yalnızca ithalatçının yapılandırması ve belirteç dosyalarıyla işleyebileceği bir mimari için seçin."
-        },
-        {
-          "title": "Bağlantıyı yapıştırın",
-          "body": "Bağlantı içe aktarma eylemini açın ve bir Hugging Face model sayfası veya desteklenen bir doğrudan model dosyası bağlantısını yapıştırın. Uygulamanın mevcut dosyaları kontrol etmesine izin verin."
-        },
-        {
-          "title": "Amaçlanan varyantı seçin",
-          "body": "GGUF için istediğiniz gerçek model ağırlıklarını ve nicelemeyi seçin. Görüntü projektörü, ana dil modeli değil, tamamlayıcı bir dosyadır. Kaynak uygunluğu göstergesini okuyun."
-        },
-        {
-          "title": "İndirin ve yükleyin",
-          "body": "İçe aktarmayı/indirmeyi onaylayın, doğrulamanın ve dönüştürmenin tamamlanmasını bekleyin, ardından modeli Modellerim'de bulun ve yükleyin."
-        }
-      ],
-      "outcome": "Özel bir model girişi yüklenir ve formatı ve mimarisi destekleniyorsa yüklenmeye hazırdır.",
-      "limits": [
-        "Ağırlıkları içeren bir depo, uygulamanın o mimariyi çalıştırabileceğinin kanıtı değildir. Geçitli/özel indirmeler, içe aktarma akışının sağlamadığı erişim gerektirebilir.",
-        "Safetensors içe aktarma, dönüştürmeyi içerebilir; her model formatı için yerel uygulama vaadi değildir."
-      ],
-      "fixes": [
-        {
-          "problem": "Desteklenen dosya bulunamadı",
-          "solution": "Bağlantıyı ve formatı kontrol edin, doğru depoyu/dosyayı seçin veya bunun yerine desteklenen bir GGUF varyantını kullanın."
-        }
-      ],
-      "related": [
-        "local-files",
-        "local-vision",
-        "local-limits"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Model bağlantısı ekleyin"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/CustomModelResolver.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": "modüller yerel modüller ağırlıklar huggingface modeli bağlantı içe aktarma"
-    },
-    {
-      "id": "local-files",
-      "category": "local",
-      "title": "Dosyalarınızdan GGUF veya Safetensors'yi içe aktarın",
-      "summary": "Daha önce indirdiğiniz model dosyalarını kullanın.",
-      "location": "Ayarlar → Yerel modeller → Keşfet → dosyalardan içe aktar.",
-      "before": [
-        "GGUF için eksiksiz bir ana .gguf dosyası.",
-        "Safetensors için gerekli tüm ağırlıkların, yapılandırmanın ve belirteç dosyalarının bulunduğu model klasörü."
-      ],
-      "steps": [
-        {
-          "title": "Doğru içe aktarma eylemini seçin",
-          "body": "Keşfet'te GGUF veya Safetensors'yi seçin ve dosya/klasör içe aktarma kontrolünü kullanın. Android bir sistem seçiciyi açar."
-        },
-        {
-          "title": "Amaçlanan dosya erişimine izin ver",
-          "body": "GGUF için model ağırlıkları dosyasını seçin. Safetensors için tüm model klasörünü seçin; böylece konfigürasyon, belirteç ve ihtiyaç duyulan her parça incelenebilir."
-        },
-        {
-          "title": "Kopyalama ve kontrolleri bekleyin",
-          "body": "Uygulama, gerekli içeriği model depolama alanına kopyalar ve kaynakları kontrol eder. Safetensors kurulmadan önce dönüştürülmesi gerekebilir. Bu iş için yeterli boş alan bırakın."
-        },
-        {
-          "title": "Modellerimi aç",
-          "body": "İçe aktarılan girişi bulun, ayarlarını/ayrıntılarını inceleyin ve yükleyin. Orijinal lisans bilgilerini kaynak dosyalarınızla birlikte saklayın."
-        }
-      ],
-      "outcome": "Desteklenen bir içe aktarma, özel bir yerel model olarak görünür ve yüklenebilir.",
-      "limits": [
-        "Model klasörünün geri kalanı olmadan bir Safetensors parçasını seçmek yeterli değildir.",
-        "ONNX, isteğe bağlı ZIP paketleri, LoRA adaptörleri, APK modülleri ve ilgisiz dosyalar, desteklenen bir ana modelle değiştirilemez."
-      ],
-      "fixes": [
-        {
-          "problem": "Eksik dosyaları veya desteklenmeyen mimariyi içe aktarın",
-          "solution": "Orijinal model klasörünün tamamını sağlayın veya desteklenen bir GGUF modelini seçin. Bir dosya uzantısını yeniden adlandırmak modeli dönüştürmez."
-        }
-      ],
-      "related": [
-        "local-link",
-        "local-vision",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Yerel model dosyalarını içe aktar"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelDocuments.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": "yerel modül modülleri güvenlik tensörlerini içe aktarır gguf çevrimdışı dosyaları"
-    },
-    {
-      "id": "local-limits",
-      "category": "local",
-      "title": "Yerel bağlamı, yanıtları ve düşünceyi ayarlayın",
-      "summary": "Yararlı bağlamı hafıza, zaman ve ısıyla dengeleyin.",
-      "location": "Ayarlar → Yerel modeller → Modellerim → model ayarları.",
-      "before": [
-        "Uyumlu bir modelin kurulu olmasını sağlayın."
-      ],
-      "steps": [
-        {
-          "title": "Görüşme ve yanıt boyutunu ayarlayın",
-          "body": "Belirteçlerde bağlam boyutunu ve yanıt uzunluğunu seçin. Mütevazı bir şekilde başlayın; daha büyük bağlam daha fazla belleğe ihtiyaç duyar ve hızlı işlemeyi yavaşlatabilir."
-        },
-        {
-          "title": "Düşünme davranışını seçin",
-          "body": "Sunulan şekilde Otomatik, Düşünme veya Doğrudan'ı kullanın. Otomatik isteği takip eder; model/şablon hala istenen davranışı desteklemelidir."
-        },
-        {
-          "title": "Gelişmiş ayarları yalnızca gerektiğinde açın",
-          "body": "Giriş bütçesini, oluşturma iş parçacıklarını ve bilgi istemi iş parçacıklarını ayarlayın. Daha fazla iş parçacığı her zaman daha hızlı değildir ve ısıyı artırabilir."
-        },
-        {
-          "title": "Kaydet ve karşılaştır",
-          "body": "Modeli gerektiği gibi kaydedin, yükleyin/yeniden yükleyin ve aynı kısa istemi deneyin. Değişiklikleriniz davranışı daha da kötüleştiriyorsa Varsayılanları sıfırla seçeneğini kullanın."
-        }
-      ],
-      "outcome": "Model, çalışma zamanının desteklenen sınırları dahilinde, sonraki yüklemelerde/isteklerde kayıtlı sınırlarınızı kullanır.",
-      "limits": [
-        "Düşünme kontrolleri, modelde/şablonda bulunmayan bir akıl yürütme yeteneğini güvenilir bir şekilde ekleyemez veya kaldıramaz.",
-        "Reklamı yapılan modelin içeriğinin büyük olması, telefonunuzun tamamını kullanmaya yetecek kadar belleğe sahip olduğu anlamına gelmez."
-      ],
-      "fixes": [
-        {
-          "problem": "Yanıtlar çok kısa veya yükleme başarısız oluyor",
-          "solution": "Çıktı/girdi/bağlam bütçelerini kontrol edin, bellek ağırlıklı değerleri azaltın ve basit bir istemi yeniden deneyin. Tahmin etmek yerine ölçmek için performans sayfasını kullanın."
-        }
-      ],
-      "related": [
-        "local-performance",
-        "context-limits",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Yerel bir modeli ayarlama"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelCatalog.kt",
-        "local/LocalChatCodec.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-performance",
-      "category": "local",
-      "title": "CPU, GPU ve gerçek performans",
-      "summary": "Hızlanma ayarını seçmeden önce cihazı ölçün.",
-      "location": "Ayarlar → Yerel modeller → Performans; İşlemci seçimi için model ayarları.",
-      "before": [
-        "Yüklü uyumlu bir yerel model.",
-        "GPU kontrollerini istiyorsanız deneysel yerel model özellikleri etkinleştirilir."
-      ],
-      "steps": [
-        {
-          "title": "Canlı kontrol panelini okuyun",
-          "body": "Mevcut cihazı/RAM, işlemciyi ve termal bilgileri incelemek için Performansı açın. Bazı cihazlar her okumayı göstermez."
-        },
-        {
-          "title": "Deneysel kontrolleri kasıtlı olarak etkinleştirin",
-          "body": "Deneysel yerel model anahtarını kullanın ve bildirimini okuyun. GPU desteğinin isteğe bağlı çalışma süresine ihtiyacı varsa uygulamanın sunduğu yükleyiciyi kullanın ve doğrulamayı bekleyin."
-        },
-        {
-          "title": "CPU, GPU veya Otomatik'i seçin",
-          "body": "Modelin İşlemci kontrolünü kullanın. Otomatik, desteklenen bir GPU'yi tercih eder ve GPU başlatma kullanılamadığında CPU'ye geri dönebilir. GPU etiketi daha iyi hızın kanıtı değildir."
-        },
-        {
-          "title": "Bir karşılaştırma çalıştırın",
-          "body": "Mevcut olduğunda CPU, GPU veya her ikisi için karşılaştırmalı değerlendirme kontrollerini kullanın. İstem işleme ve oluşturma işlemlerini karşılaştırın, sonuçları inceleyin ve gerçekte istediğiniz ayarları uygulayın."
-        }
-      ],
-      "outcome": "Seçilen model/cihaz ve kaydedilen işlemci/iş parçacığı seçimi için sonuçları ölçtünüz.",
-      "limits": [
-        "Vulkan GPU desteği aygıt sürücülerine, mimariye, yapıya ve çalışma zamanının kullanılabilirliğine bağlıdır. GPU, CPU'den daha yavaş veya daha az kararlı olabilir.",
-        "Karşılaştırmalar ısı yaratır ve pili kullanır. Performans, model boyutuna, içeriğe, sıcaklığa ve çalışan diğer uygulamalara göre değişir."
-      ],
-      "fixes": [
-        {
-          "problem": "GPU kullanılamıyor veya arızalı",
-          "solution": "Bildirilen nedeni okuyun, isteğe bağlı çalışma zamanı kurulumunu kontrol edin ve CPU'yi seçin. Bir GPU arızasını yeniden oluşturabiliyorsanız cihaz/derleme ayrıntılarını bildirin."
-        }
-      ],
-      "related": [
-        "local-limits",
-        "local-download",
-        "troubleshooting"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Yerel performansı aç"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalPerformanceSection.kt",
-        "ui/settings/LocalBenchmarkScreen.kt",
-        "ui/settings/LocalAccelerationPanel.kt",
-        "ui/settings/LocalGpuSupportCard.kt",
-        "local/LocalAccelerationPolicy.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-vision",
-      "category": "local",
-      "title": "Uyumlu bir yerel model görseli desteği verin",
-      "summary": "Gerektiğinde eşleşen görüntü yardımcı dosyasını kullanın.",
-      "location": "Ayarlar → Yerel modeller → özel model → Görüntü desteği.",
-      "before": [
-        "Yerel çalışma zamanı tarafından desteklenen, vizyon özellikli bir model.",
-        "Tam olarak söz konusu model için eşleşen görsel projektör/mmproj .gguf dosyası için desteklenen bir indirme bağlantısı."
-      ],
-      "steps": [
-        {
-          "title": "Uyumluluğu kontrol edin",
-          "body": "Modelin orijinal belgelerini okuyun. Salt metinden oluşan bir model, yalnızca bir projektör dosyası mevcut olduğu için görüntüleri anlayamaz."
-        },
-        {
-          "title": "Resim desteğini aç",
-          "body": "Özel modelin Görüntü desteği kontrolünü kullanın. Eşleşen projektörün indirme bağlantısını Vision dosya bağlantısına (.gguf) yapıştırın; bu iletişim kutusu yerel dosya seçiciyi açmak yerine tamamlayıcıyı indirir."
-        },
-        {
-          "title": "Tamamlayıcıyı yükleyin",
-          "body": "Görme dosyası ekle'yi seçin ve indirmenin ve kontrollerin bitmesini bekleyin. Projektör depolama ve bellek gereksinimleri ekler."
-        },
-        {
-          "title": "Basit bir görüntüyü test edin",
-          "body": "Modeli yükleyin/seçin, net, küçük bir resim ekleyin ve bununla ilgili bir soru sorun. Uygulamanın/sağlayıcının resim desteğini bildirdiğini doğrulayın."
-        }
-      ],
-      "outcome": "Desteklenen bir görüntü modeli, yüklü tamamlayıcı dosyalarıyla birlikte görüntü girdisi alabilir.",
-      "limits": [
-        "Projektörlerin temel modellerine ve çalışma sürelerine uyması gerekir. Rastgele mmproj dosyaları evrensel bağdaştırıcılar değildir.",
-        "Görüntü işleme hafızaya ve zamana mal olur; tüm yerel mimariler veya görüntü görevleri desteklenmez."
-      ],
-      "fixes": [
-        {
-          "problem": "Resim reddedildi veya yanıt saçma",
-          "solution": "Model/projektör eşleşmesini ve çalışma zamanı desteğini kontrol edin, uygunsa giriş boyutunu azaltın veya görüntü özellikli başka bir model kullanın."
-        }
-      ],
-      "related": [
-        "local-files",
-        "chat-attachments",
-        "local-limits"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Resim desteğini yönetin"
-        }
-      ],
-      "sources": [
-        "ui/settings/ProjectorDialog.kt",
-        "local/LocalModelManager.kt",
-        "local/LocalModelProvider.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-manage",
-      "category": "local",
-      "title": "Bir modeli durdurma, kaldırma, devam ettirme veya kaldırma",
-      "summary": "Hangi eylemin belleği serbest bıraktığını ve hangisinin depolamayı serbest bıraktığını anlayın.",
-      "location": "Ayarlar → Yerel modeller → Modellerim ve Seçenekler.",
-      "before": [
-        "Değiştirmeden önce modeli kullanan herhangi bir isteği bekleyin veya durdurun."
-      ],
-      "steps": [
-        {
-          "title": "Ücretsiz RAM'ye kadar durdurun ve boşaltın",
-          "body": "Modelin durdurma/boşaltma kontrolünü kullanın ve bitmesini bekleyin. İndirilen dosyalar yüklü kalır, böylece bunları daha sonra tekrar yükleyebilirsiniz."
-        },
-        {
-          "title": "Duraklatılmış bir indirmeyi devam ettirme",
-          "body": "Duraklatılan aktarımı bulun ve Sürdür'ü seçin. Atma işlemi, artık indirmeyi istemediğiniz durumlarda kısmi içeriği kaldırır."
-        },
-        {
-          "title": "Ücretsiz depolama alanına kaldır",
-          "body": "Artık ihtiyacınız olmayan modelde Kaldır/kaldır seçeneğini kullanın ve onayı okuyun. Daha sonra kullanmak için tekrar içe aktarmanız/indirmeniz gerekecektir."
-        },
-        {
-          "title": "Depolama alanını ve seçenekleri inceleyin",
-          "body": "Duraklatılan dosyalar veya artıklar için yerel model depolama kontrollerini kullanın. Seçenekler ayrıca sistem/araç bağlamı tercihini de içerir; bu, bağlam ekler ve küçük bir modelin araçları güvenilir bir şekilde kullanabileceğinin kanıtı değildir."
-        }
-      ],
-      "outcome": "Amaçlanan eylemi kullanarak RAM'yi geri alabilir, aktarımı devam ettirebilir veya model depolama alanını kaldırabilirsiniz.",
-      "limits": [
-        "Üretimin durdurulması ve model belleğinin boşaltılması, kurulu ağırlıkların silinmesinden farklıdır.",
-        "Yerel model ikili dosyaları ayar yedeklemelerinin dışında bırakılır; orijinal kaynak dosyalarınızı ayrı ayrı yedekleyin veya saklayın."
-      ],
-      "fixes": [
-        {
-          "problem": "Telefon hala hafızanın kısıtlı olduğunu hissediyor",
-          "solution": "Boşaltma işlemini bekleyin, hafızada yoğun olan diğer uygulamaları kapatın ve cihazın hafıza ekranını inceleyin. Bir sonraki yüklemede daha küçük bir model/bağlam seçin."
-        }
-      ],
-      "related": [
-        "local-download",
-        "local-limits",
-        "storage-cleanup"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Yüklü modelleri yönetin"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "ui/settings/LocalModelManagementUi.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "workspaces",
@@ -5145,8 +4731,7 @@
       ],
       "related": [
         "chat-backup",
-        "key-controls",
-        "local-manage"
+        "key-controls"
       ],
       "actions": [
         {
@@ -5374,7 +4959,6 @@
         }
       ],
       "related": [
-        "local-manage",
         "linux-packages",
         "settings-backup"
       ],
@@ -5432,8 +5016,7 @@
       ],
       "related": [
         "api-billing",
-        "context-limits",
-        "local-performance"
+        "context-limits"
       ],
       "actions": [
         {
@@ -5764,7 +5347,6 @@
         "core/ChatExperience.kt",
         "tools/Tool.kt",
         "agent/AgentEngine.kt",
-        "local/LocalModelProvider.kt",
         "data/env/DeviceAccessPolicy.kt"
       ],
       "keywords": ""

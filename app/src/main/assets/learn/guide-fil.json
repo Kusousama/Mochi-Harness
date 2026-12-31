@@ -16,11 +16,6 @@
       "description": "Magtanong, mag-explore, mag-attach ng mga file, at gawing sarili mo ang mga pag-uusap."
     },
     {
-      "id": "local",
-      "title": "Mga lokal na modelo",
-      "description": "Mag-download at magpatakbo ng mga sinusuportahang modelo sa iyong sariling device."
-    },
-    {
       "id": "code",
       "title": "Code at mga proyekto",
       "description": "Makipagtulungan sa mga file, command, pagbabago, at pagsusuri sa proyekto."
@@ -775,7 +770,6 @@
       ],
       "related": [
         "add-provider",
-        "local-download",
         "key-controls"
       ],
       "actions": [
@@ -891,7 +885,6 @@
       ],
       "related": [
         "planning-fallback",
-        "local-limits",
         "usage"
       ],
       "actions": [
@@ -1858,413 +1851,6 @@
       ],
       "keywords": "",
       "example": "Ilipat ang app sa dark mode at ipakita sa akin kung ano ang nagbago."
-    },
-    {
-      "id": "local-download",
-      "category": "local",
-      "title": "Pumili at mag-download ng lokal na modelo",
-      "summary": "Magsimula sa isang modelo na may puwang ang iyong telepono upang patakbuhin.",
-      "location": "Mga Setting → Mga lokal na modelo → Galugarin.",
-      "before": [
-        "Isang sinusuportahang arkitektura ng device, sapat na libreng storage, at available na RAM.",
-        "Internet access para sa unang pag-download."
-      ],
-      "steps": [
-        {
-          "title": "Suriin ang iyong device",
-          "body": "Buksan ang impormasyon ng device na lokal na modelo at basahin ang mga pagtatantya ng memory/imbakan. Ang isang mas maliit na quantized na modelo ay mas madaling subukan kaysa sa pinakamalaking magagamit na pag-download."
-        },
-        {
-          "title": "I-browse ang Explore",
-          "body": "Gumamit ng mga inirerekomendang modelo o paghahanap ng Hugging Face. Piliin ang format at basahin ang mga detalye ng modelo, lisensya, tinantyang mapagkukunan, at mga abiso sa pagiging tugma."
-        },
-        {
-          "title": "I-download at maghintay",
-          "body": "Simulan ang pag-download at tanggapin ang resource notice kung balak mong magpatuloy. Subaybayan ito sa Aking mga modelo. Maaaring ipagpatuloy ang naka-pause na paglipat; ang pagtatapon nito ay nag-aalis ng mga bahagyang file nito."
-        },
-        {
-          "title": "I-load ito para sa isang pag-uusap",
-          "body": "Pagkatapos ng pag-install, gamitin ang pagpili/pag-load ng aksyon ng modelo. Hintaying matapos ang paglo-load, pagkatapos ay piliin ang lokal na modelo sa isang pag-uusap at magpadala ng maikling mensahe."
-        }
-      ],
-      "outcome": "Lumilitaw ang modelo sa Aking mga modelo at makakasagot nang lokal pagkatapos itong ma-load.",
-      "limits": [
-        "Kailangan pa ring i-load ang mga naka-install na file sa memorya. Ang laki ng pag-download lamang ay hindi nagsasabi sa iyo ng RAM na kinakailangan.",
-        "Ang lokal na hinuha ay maaaring gumana nang offline pagkatapos ng pag-setup, ngunit ang paghahanap sa web, mga pag-download, mga panlabas na provider, at mga konektadong serbisyo ay nangangailangan pa rin ng kanilang sariling mga koneksyon."
-      ],
-      "fixes": [
-        {
-          "problem": "Nagda-download ang modelo ngunit hindi mai-load",
-          "solution": "Isara ang memory-heavy apps, mas mababang konteksto/mga limitasyon sa pagtugon, o pumili ng mas maliit na tugmang modelo. Basahin ang babala ng mapagkukunan sa halip na paulit-ulit na subukang muli."
-        }
-      ],
-      "related": [
-        "local-link",
-        "local-files",
-        "local-limits",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Galugarin ang mga lokal na modelo"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelCatalog.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-link",
-      "category": "local",
-      "title": "Magdagdag ng modelo mula sa isang link na Hugging Face",
-      "summary": "Mag-import ng katugmang modelo na wala sa mga rekomendasyon.",
-      "location": "Mga Setting → Mga lokal na modelo → Galugarin → magdagdag ng link ng modelo.",
-      "before": [
-        "Isang pampublikong suportadong modelo/imbakan na link at ang lisensya nito.",
-        "Sapat na espasyo para sa mga pag-download at anumang mga gumaganang file ng conversion."
-      ],
-      "steps": [
-        {
-          "title": "Piliin muna ang format",
-          "body": "Piliin ang GGUF para sa isang katugmang quantized GGUF na modelo. Piliin ang Safetensors para lang sa isang arkitektura na kayang hawakan ng importer kasama ang configuration at tokenizer file nito."
-        },
-        {
-          "title": "Idikit ang link",
-          "body": "Buksan ang pagkilos na pag-import ng link at i-paste ang pahina ng modelong Hugging Face o isang sinusuportahang direktang link ng file ng modelo. Hayaang suriin ng app ang mga available na file."
-        },
-        {
-          "title": "Piliin ang nilalayong variant",
-          "body": "Para sa GGUF, piliin ang aktwal na mga timbang ng modelo at quantization na gusto mo. Ang vision projector ay isang kasamang file, hindi ang pangunahing modelo ng wika. Basahin ang tagapagpahiwatig ng resource fit."
-        },
-        {
-          "title": "I-download at i-load",
-          "body": "Kumpirmahin ang pag-import/pag-download, hintaying matapos ang pagpapatunay at anumang conversion, pagkatapos ay hanapin ang modelo sa Aking mga modelo at i-load ito."
-        }
-      ],
-      "outcome": "Ang isang pasadyang entry ng modelo ay naka-install at magagamit upang i-load kung ang format at arkitektura nito ay suportado.",
-      "limits": [
-        "Ang isang repositoryo na naglalaman ng mga timbang ay hindi patunay na kayang patakbuhin ng app ang arkitektura na iyon. Maaaring mangailangan ng access ang mga gated/pribadong pag-download na hindi ibinibigay ng daloy ng pag-import.",
-        "Ang pag-import ng Safetensors ay maaaring magsama ng conversion; ito ay hindi isang pangako ng katutubong pagpapatupad para sa bawat format ng modelo."
-      ],
-      "fixes": [
-        {
-          "problem": "Walang nakitang mga suportadong file",
-          "solution": "Suriin ang link at format, piliin ang tamang repositoryo/file, o gumamit na lang ng sinusuportahang GGUF na variant."
-        }
-      ],
-      "related": [
-        "local-files",
-        "local-vision",
-        "local-limits"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Magdagdag ng link ng modelo"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/CustomModelResolver.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": "modules local modules weights huggingface model link import"
-    },
-    {
-      "id": "local-files",
-      "category": "local",
-      "title": "Mag-import ng GGUF o Safetensors mula sa iyong mga file",
-      "summary": "Gumamit ng mga modelong file na na-download mo na.",
-      "location": "Mga Setting → Mga lokal na modelo → I-explore → import mula sa mga file.",
-      "before": [
-        "Para sa GGUF, isang kumpletong pangunahing .gguf file.",
-        "Para sa Safetensors, ang folder ng modelo na may lahat ng kinakailangang timbang, config, at tokenizer file."
-      ],
-      "steps": [
-        {
-          "title": "Piliin ang tamang pagkilos sa pag-import",
-          "body": "Piliin ang GGUF o Safetensors sa Explore at gamitin ang file/folder import control nito. Ang Android ay nagbubukas ng system picker."
-        },
-        {
-          "title": "Bigyan ang nilalayong pag-access sa file",
-          "body": "Para sa GGUF, piliin ang file ng mga timbang ng modelo. Para sa Safetensors, piliin ang buong folder ng modelo upang masuri ang configuration, tokenizer, at bawat kinakailangang shard."
-        },
-        {
-          "title": "Maghintay para sa pagkopya at mga pagsusuri",
-          "body": "Kinokopya ng app ang kinakailangang content sa storage ng modelo at sinusuri ang mga mapagkukunan. Maaaring kailanganin ng Safetensors ang conversion bago ito ma-install. Panatilihin ang sapat na libreng espasyo para sa gawaing ito."
-        },
-        {
-          "title": "Buksan ang Aking mga modelo",
-          "body": "Hanapin ang na-import na entry, suriin ang mga setting/detalye nito, at i-load ito. Panatilihin ang orihinal na impormasyon ng lisensya kasama ng iyong mga source file."
-        }
-      ],
-      "outcome": "Lumilitaw ang isang sinusuportahang pag-import bilang isang custom na lokal na modelo at maaaring i-load.",
-      "limits": [
-        "Ang pagpili ng isang Safetensors shard nang wala ang natitirang bahagi ng folder ng modelo ay hindi sapat.",
-        "Ang ONNX, arbitrary na ZIP package, LoRA adapter, APK module, at hindi nauugnay na mga file ay hindi maaaring palitan sa isang sinusuportahang pangunahing modelo."
-      ],
-      "fixes": [
-        {
-          "problem": "Mag-import ng mga ulat na nawawala ang mga file o hindi sinusuportahang arkitektura",
-          "solution": "Ibigay ang kumpletong folder ng orihinal na modelo, o pumili ng sinusuportahang modelong GGUF. Ang pagpapalit ng pangalan ng extension ng file ay hindi nagko-convert ng modelo."
-        }
-      ],
-      "related": [
-        "local-link",
-        "local-vision",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Mag-import ng mga file ng lokal na modelo"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelDocuments.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": "lokal na module modules import safetensors gguf offline na mga file"
-    },
-    {
-      "id": "local-limits",
-      "category": "local",
-      "title": "Ibagay ang lokal na konteksto, mga tugon, at pag-iisip",
-      "summary": "Balansehin ang kapaki-pakinabang na konteksto laban sa memorya, oras, at init.",
-      "location": "Mga Setting → Mga lokal na modelo → Aking mga modelo → setting ng modelo.",
-      "before": [
-        "Magkaroon ng isang katugmang modelo na naka-install."
-      ],
-      "steps": [
-        {
-          "title": "Itakda ang laki ng pag-uusap at tugon",
-          "body": "Piliin ang laki ng konteksto at haba ng tugon sa mga token. Magsimula nang mahinahon; ang mas malaking konteksto ay nangangailangan ng higit na memorya at maaaring gawing mas mabagal ang mabilisang pagpoproseso."
-        },
-        {
-          "title": "Piliin ang pag-uugali ng pag-iisip",
-          "body": "Gumamit ng Auto, Thinking, o Direct gaya ng inaalok. Auto sumusunod sa kahilingan; dapat suportahan pa rin ng modelo/template ang nais na pag-uugali."
-        },
-        {
-          "title": "Buksan lamang ang mga advanced na setting kung kinakailangan",
-          "body": "Isaayos ang input budget, generation thread, at prompt thread. Higit pang mga thread ay hindi palaging mas mabilis at maaaring magpapataas ng init."
-        },
-        {
-          "title": "I-save at ihambing",
-          "body": "I-save, i-load/i-reload ang modelo kung kinakailangan, at subukan ang parehong maikling prompt. Gamitin ang mga default na I-reset kung ang iyong mga pagbabago ay nagpapalala ng pag-uugali."
-        }
-      ],
-      "outcome": "Ginagamit ng modelo ang iyong mga naka-save na limitasyon sa mga kasunod na pag-load/kahilingan, sa loob ng sinusuportahang mga hangganan ng runtime.",
-      "limits": [
-        "Ang mga kontrol sa pag-iisip ay hindi maaasahang magdagdag o mag-alis ng kakayahan sa pangangatwiran na wala sa modelo/template.",
-        "Ang isang malaking konteksto ng na-advertise na modelo ay hindi nangangahulugan na ang iyong telepono ay may sapat na memorya upang magamit ang lahat ng ito."
-      ],
-      "fixes": [
-        {
-          "problem": "Napakaikli ng mga tugon o nabigo ang paglo-load",
-          "solution": "Suriin ang mga badyet ng output/input/konteksto, bawasan ang mga halagang mabigat sa memorya, at subukang muli ang isang simpleng prompt. Gamitin ang pahina ng pagganap upang sukatin sa halip na hulaan."
-        }
-      ],
-      "related": [
-        "local-performance",
-        "context-limits",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Mag-tune ng lokal na modelo"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelCatalog.kt",
-        "local/LocalChatCodec.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-performance",
-      "category": "local",
-      "title": "CPU, GPU, at totoong performance",
-      "summary": "Sukatin ang device bago pumili ng setting ng acceleration.",
-      "location": "Mga Setting → Mga lokal na modelo → Pagganap; mga setting ng modelo para sa pagpili ng processor.",
-      "before": [
-        "Isang naka-install na katugmang lokal na modelo.",
-        "Pinagana ang mga pang-eksperimentong tampok na lokal na modelo kung gusto mo ang mga kontrol ng GPU."
-      ],
-      "steps": [
-        {
-          "title": "Basahin ang live na dashboard",
-          "body": "Buksan ang Performance para siyasatin ang available na device/RAM, processor, at thermal na impormasyon. Hindi inilalantad ng ilang device ang bawat pagbabasa."
-        },
-        {
-          "title": "Sadyang paganahin ang mga pang-eksperimentong kontrol",
-          "body": "Gamitin ang switch ng pang-eksperimentong lokal na modelo at basahin ang paunawa nito. Kung kailangan ng suporta ng GPU ng opsyonal na runtime, gamitin ang installer na inaalok ng app at maghintay para sa pag-verify."
-        },
-        {
-          "title": "Piliin ang CPU, GPU, o Auto",
-          "body": "Gamitin ang kontrol ng Processor ng modelo. Mas gusto ng Auto ang sinusuportahang GPU at maaaring bumalik sa CPU kapag hindi available ang GPU startup. Ang label na GPU ay hindi patunay ng mas mahusay na bilis."
-        },
-        {
-          "title": "Magpatakbo ng paghahambing",
-          "body": "Gamitin ang mga benchmark na kontrol para sa CPU, GPU, o pareho kapag available. Ihambing ang agarang pagproseso at pagbuo, suriin ang mga resulta, at ilapat ang mga setting na talagang gusto mo."
-        }
-      ],
-      "outcome": "Nasukat mo ang mga resulta para sa napiling modelo/device at isang naka-save na pagpipilian sa processor/thread.",
-      "limits": [
-        "Ang suporta ng Vulkan GPU ay nakasalalay sa mga driver ng device, arkitektura, build, at availability ng runtime. Ang GPU ay maaaring mas mabagal o hindi gaanong matatag kaysa sa CPU.",
-        "Ang mga benchmark ay lumilikha ng init at gumagamit ng baterya. Mga pagbabago sa performance sa laki ng modelo, konteksto, temperatura, at iba pang tumatakbong app."
-      ],
-      "fixes": [
-        {
-          "problem": "Ang GPU ay hindi magagamit o nabigo",
-          "solution": "Basahin ang iniulat na dahilan, suriin ang opsyonal na pag-install ng runtime, at piliin ang CPU. Iulat ang mga detalye ng device/build kung makakagawa ka ng GPU failure."
-        }
-      ],
-      "related": [
-        "local-limits",
-        "local-download",
-        "troubleshooting"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Buksan ang lokal na pagganap"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalPerformanceSection.kt",
-        "ui/settings/LocalBenchmarkScreen.kt",
-        "ui/settings/LocalAccelerationPanel.kt",
-        "ui/settings/LocalGpuSupportCard.kt",
-        "local/LocalAccelerationPolicy.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-vision",
-      "category": "local",
-      "title": "Magbigay ng katugmang suporta sa imahe ng lokal na modelo",
-      "summary": "Gamitin ang katugmang vision companion file kung kinakailangan.",
-      "location": "Mga Setting → Mga lokal na modelo → custom na modelo → Suporta sa imahe.",
-      "before": [
-        "Isang modelong may kakayahang pangitain na sinusuportahan ng lokal na runtime.",
-        "Isang sinusuportahang link sa pag-download para sa tumutugmang vision projector/mmproj .gguf file para sa eksaktong modelong iyon."
-      ],
-      "steps": [
-        {
-          "title": "Suriin ang pagiging tugma",
-          "body": "Basahin ang orihinal na dokumentasyon ng modelo. Ang isang text-only na modelo ay hindi makakaintindi ng mga larawan dahil lang sa may projector file."
-        },
-        {
-          "title": "Buksan ang suporta sa Larawan",
-          "body": "Gamitin ang kontrol ng suporta sa Larawan ng custom na modelo. I-paste ang katugmang link sa pag-download ng projector sa link ng Vision file (.gguf); dina-download ng dialog na ito ang kasama sa halip na magbukas ng local-file picker."
-        },
-        {
-          "title": "I-install ang kasama",
-          "body": "Piliin ang Magdagdag ng vision file at hintaying matapos ang pag-download at mga pagsusuri. Ang projector ay nagdaragdag ng mga kinakailangan sa imbakan at memorya."
-        },
-        {
-          "title": "Subukan ang isang simpleng larawan",
-          "body": "I-load/piliin ang modelo, maglakip ng malinaw na maliit na larawan, at magtanong ng isang katanungan tungkol dito. Kumpirmahin na ang app/provider ay nag-uulat ng suporta sa larawan."
-        }
-      ],
-      "outcome": "Ang isang sinusuportahang modelo ng paningin ay maaaring makatanggap ng input ng imahe kasama ang mga naka-install na kasamang file.",
-      "limits": [
-        "Dapat tumugma ang mga projector sa kanilang base model at runtime. Ang mga arbitrary na mmproj file ay hindi mga universal adapter.",
-        "Ang pagproseso ng imahe ay nagkakahalaga ng memorya at oras; hindi lahat ng lokal na arkitektura o mga gawain ng imahe ay sinusuportahan."
-      ],
-      "fixes": [
-        {
-          "problem": "Ang imahe ay tinanggihan o ang sagot ay walang kapararakan",
-          "solution": "Suriin ang tugma ng modelo/projector at suporta sa runtime, bawasan ang laki ng input kung naaangkop, o gumamit ng ibang modelong may kakayahang imahe."
-        }
-      ],
-      "related": [
-        "local-files",
-        "chat-attachments",
-        "local-limits"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Pamahalaan ang suporta sa larawan"
-        }
-      ],
-      "sources": [
-        "ui/settings/ProjectorDialog.kt",
-        "local/LocalModelManager.kt",
-        "local/LocalModelProvider.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-manage",
-      "category": "local",
-      "title": "Ihinto, i-unload, ipagpatuloy, o alisin ang isang modelo",
-      "summary": "Unawain kung aling pagkilos ang nagpapalaya ng memorya at kung alin ang nagpapalaya sa storage.",
-      "location": "Mga Setting → Mga lokal na modelo → Aking mga modelo at Opsyon.",
-      "before": [
-        "Hintayin o ihinto ang anumang kahilingan gamit ang modelo bago ito palitan."
-      ],
-      "steps": [
-        {
-          "title": "Huminto at mag-unload para mabakante ang RAM",
-          "body": "Gamitin ang kontrol ng stop/unload ng modelo at hintayin itong matapos. Ang mga na-download na file ay nananatiling naka-install upang maaari mong i-load muli ang mga ito sa ibang pagkakataon."
-        },
-        {
-          "title": "Ipagpatuloy ang isang naka-pause na pag-download",
-          "body": "Hanapin ang naka-pause na paglipat at piliin ang Ipagpatuloy. Tinatanggal ng Itapon ang bahagyang nilalaman kapag hindi mo na gusto ang pag-download na iyon."
-        },
-        {
-          "title": "Alisin sa libreng storage",
-          "body": "Gamitin ang Alisin/i-uninstall sa modelong hindi mo na kailangan at basahin ang kumpirmasyon. Kakailanganin mong i-import/i-download itong muli upang magamit ito sa ibang pagkakataon."
-        },
-        {
-          "title": "Suriin ang storage at mga opsyon",
-          "body": "Gumamit ng mga kontrol sa storage ng lokal na modelo para sa mga naka-pause na file o natira. Ang mga opsyon ay naglalaman din ng system/tools-context preference; pagpapagana na nagdaragdag ng konteksto at hindi ito patunay na ang isang maliit na modelo ay maaaring gumamit ng mga tool nang mapagkakatiwalaan."
-        }
-      ],
-      "outcome": "Maaari mong bawiin ang RAM, ipagpatuloy ang paglipat, o alisin ang storage ng modelo gamit ang nilalayong pagkilos.",
-      "limits": [
-        "Ang paghinto ng pagbuo at pagbabawas ng memorya ng modelo ay iba sa pagtanggal ng mga naka-install na timbang.",
-        "Ang mga binary ng lokal na modelo ay hindi kasama sa mga backup ng mga setting; i-back up o panatilihing hiwalay ang iyong orihinal na source file."
-      ],
-      "fixes": [
-        {
-          "problem": "Ang telepono ay nakakaramdam pa rin ng memory constraited",
-          "solution": "Maghintay para sa pagbabawas, isara ang iba pang mga memory-heavy apps, at suriin ang memory display ng device. Pumili ng mas maliit na modelo/konteksto sa susunod na pag-load."
-        }
-      ],
-      "related": [
-        "local-download",
-        "local-limits",
-        "storage-cleanup"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Pamahalaan ang mga naka-install na modelo"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "ui/settings/LocalModelManagementUi.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "workspaces",
@@ -5145,8 +4731,7 @@
       ],
       "related": [
         "chat-backup",
-        "key-controls",
-        "local-manage"
+        "key-controls"
       ],
       "actions": [
         {
@@ -5374,7 +4959,6 @@
         }
       ],
       "related": [
-        "local-manage",
         "linux-packages",
         "settings-backup"
       ],
@@ -5432,8 +5016,7 @@
       ],
       "related": [
         "api-billing",
-        "context-limits",
-        "local-performance"
+        "context-limits"
       ],
       "actions": [
         {
@@ -5764,7 +5347,6 @@
         "core/ChatExperience.kt",
         "tools/Tool.kt",
         "agent/AgentEngine.kt",
-        "local/LocalModelProvider.kt",
         "data/env/DeviceAccessPolicy.kt"
       ],
       "keywords": ""

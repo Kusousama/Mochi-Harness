@@ -16,11 +16,6 @@
       "description": "Ask, explore, attach files, and make conversations your own."
     },
     {
-      "id": "local",
-      "title": "Local models",
-      "description": "Download and run supported models on your own device."
-    },
-    {
       "id": "code",
       "title": "Code & projects",
       "description": "Work with files, commands, changes, and project checks."
@@ -780,7 +775,6 @@
       ],
       "related": [
         "add-provider",
-        "local-download",
         "key-controls"
       ],
       "actions": [
@@ -896,7 +890,6 @@
       ],
       "related": [
         "planning-fallback",
-        "local-limits",
         "usage"
       ],
       "actions": [
@@ -1863,413 +1856,6 @@
       ],
       "keywords": "",
       "example": "Switch the app to dark mode and show me what changed."
-    },
-    {
-      "id": "local-download",
-      "category": "local",
-      "title": "Choose and download a local model",
-      "summary": "Start with a model your phone has room to run.",
-      "location": "Settings → Local models → Explore.",
-      "before": [
-        "A supported device architecture, enough free storage, and available RAM.",
-        "Internet access for the first download."
-      ],
-      "steps": [
-        {
-          "title": "Check your device",
-          "body": "Open the local-model device information and read the memory/storage estimates. A smaller quantized model is easier to try than the largest available download."
-        },
-        {
-          "title": "Browse Explore",
-          "body": "Use recommended models or Hugging Face search. Choose the format and read the model details, licence, estimated resources, and compatibility notices."
-        },
-        {
-          "title": "Download and wait",
-          "body": "Start the download and accept the resource notice if you intend to proceed. Track it in My models. A paused transfer can be resumed; discarding it removes its partial files."
-        },
-        {
-          "title": "Load it for a conversation",
-          "body": "After installation, use the model’s select/load action. Wait for loading to finish, then choose the local model in a conversation and send a short message."
-        }
-      ],
-      "outcome": "The model appears in My models and can answer locally after it is loaded.",
-      "limits": [
-        "Installed files still need to be loaded into memory. Download size alone does not tell you the RAM required.",
-        "Local inference can work offline after setup, but web search, downloads, external providers, and connected services still need their own connections."
-      ],
-      "fixes": [
-        {
-          "problem": "The model downloads but cannot load",
-          "solution": "Close memory-heavy apps, lower context/reply limits, or choose a smaller compatible model. Read the resource warning instead of repeatedly retrying."
-        }
-      ],
-      "related": [
-        "local-link",
-        "local-files",
-        "local-limits",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Explore local models"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelCatalog.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-link",
-      "category": "local",
-      "title": "Add a model from a Hugging Face link",
-      "summary": "Import a compatible model that is not in the recommendations.",
-      "location": "Settings → Local models → Explore → add model link.",
-      "before": [
-        "A public supported model/repository link and its licence.",
-        "Enough space for downloads and any conversion working files."
-      ],
-      "steps": [
-        {
-          "title": "Choose the format first",
-          "body": "Choose GGUF for a compatible quantized GGUF model. Choose Safetensors only for an architecture the importer can handle with its configuration and tokenizer files."
-        },
-        {
-          "title": "Paste the link",
-          "body": "Open the link-import action and paste a Hugging Face model page or a supported direct model-file link. Let the app check the available files."
-        },
-        {
-          "title": "Choose the intended variant",
-          "body": "For GGUF, select the actual model weights and quantization you want. A vision projector is a companion file, not the main language model. Read the resource fit indicator."
-        },
-        {
-          "title": "Download and load",
-          "body": "Confirm the import/download, wait for validation and any conversion to finish, then find the model in My models and load it."
-        }
-      ],
-      "outcome": "A custom model entry is installed and available to load if its format and architecture are supported.",
-      "limits": [
-        "A repository containing weights is not proof that the app can run that architecture. Gated/private downloads may require access the import flow does not provide.",
-        "Safetensors import can involve conversion; it is not a promise of native execution for every model format."
-      ],
-      "fixes": [
-        {
-          "problem": "No supported files are found",
-          "solution": "Check the link and format, choose the correct repository/file, or use a supported GGUF variant instead."
-        }
-      ],
-      "related": [
-        "local-files",
-        "local-vision",
-        "local-limits"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Add a model link"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/CustomModelResolver.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": "modules local modules weights huggingface model link import"
-    },
-    {
-      "id": "local-files",
-      "category": "local",
-      "title": "Import GGUF or Safetensors from your files",
-      "summary": "Use model files you already downloaded.",
-      "location": "Settings → Local models → Explore → import from files.",
-      "before": [
-        "For GGUF, a complete main .gguf file.",
-        "For Safetensors, the model folder with all required weights, config, and tokenizer files."
-      ],
-      "steps": [
-        {
-          "title": "Pick the correct import action",
-          "body": "Choose GGUF or Safetensors in Explore and use its file/folder import control. Android opens a system picker."
-        },
-        {
-          "title": "Grant the intended file access",
-          "body": "For GGUF, pick the model weights file. For Safetensors, choose the whole model folder so configuration, tokenizer, and every needed shard can be inspected."
-        },
-        {
-          "title": "Wait for copying and checks",
-          "body": "The app copies the required content into model storage and checks resources. Safetensors may need conversion before it can be installed. Keep enough free space for this work."
-        },
-        {
-          "title": "Open My models",
-          "body": "Find the imported entry, review its settings/details, and load it. Keep the original licence information with your source files."
-        }
-      ],
-      "outcome": "A supported import appears as a custom local model and can be loaded.",
-      "limits": [
-        "Picking one Safetensors shard without the rest of the model folder is insufficient.",
-        "ONNX, arbitrary ZIP packages, LoRA adapters, APK modules, and unrelated files are not interchangeable with a supported main model."
-      ],
-      "fixes": [
-        {
-          "problem": "Import reports missing files or unsupported architecture",
-          "solution": "Supply the complete original model folder, or choose a supported GGUF model. Renaming a file extension does not convert a model."
-        }
-      ],
-      "related": [
-        "local-link",
-        "local-vision",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Import local model files"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelDocuments.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": "local module modules import safetensors gguf offline files"
-    },
-    {
-      "id": "local-limits",
-      "category": "local",
-      "title": "Tune local context, replies, and thinking",
-      "summary": "Balance useful context against memory, time, and heat.",
-      "location": "Settings → Local models → My models → model settings.",
-      "before": [
-        "Have a compatible model installed."
-      ],
-      "steps": [
-        {
-          "title": "Set conversation and reply size",
-          "body": "Choose the context size and reply length in tokens. Start modestly; larger context needs more memory and can make prompt processing slower."
-        },
-        {
-          "title": "Choose thinking behavior",
-          "body": "Use Auto, Thinking, or Direct as offered. Auto follows the request; the model/template must still support the desired behavior."
-        },
-        {
-          "title": "Open advanced settings only as needed",
-          "body": "Adjust the input budget, generation threads, and prompt threads. More threads are not always faster and can increase heat."
-        },
-        {
-          "title": "Save and compare",
-          "body": "Save, load/reload the model as required, and try the same short prompt. Use Reset defaults if your changes make behavior worse."
-        }
-      ],
-      "outcome": "The model uses your saved limits on subsequent loads/requests, within the runtime’s supported bounds.",
-      "limits": [
-        "Thinking controls cannot reliably add or remove a reasoning capability absent from the model/template.",
-        "A large advertised model context does not mean your phone has enough memory to use all of it."
-      ],
-      "fixes": [
-        {
-          "problem": "Replies are very short or loading fails",
-          "solution": "Check output/input/context budgets, reduce memory-heavy values, and retry a simple prompt. Use the performance page to measure instead of guessing."
-        }
-      ],
-      "related": [
-        "local-performance",
-        "context-limits",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Tune a local model"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelCatalog.kt",
-        "local/LocalChatCodec.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-performance",
-      "category": "local",
-      "title": "CPU, GPU, and real performance",
-      "summary": "Measure the device before choosing an acceleration setting.",
-      "location": "Settings → Local models → Performance; model settings for processor choice.",
-      "before": [
-        "An installed compatible local model.",
-        "Experimental local-model features enabled if you want the GPU controls."
-      ],
-      "steps": [
-        {
-          "title": "Read the live dashboard",
-          "body": "Open Performance to inspect the available device/RAM, processor, and thermal information. Some devices do not expose every reading."
-        },
-        {
-          "title": "Enable experimental controls deliberately",
-          "body": "Use the experimental local-model switch and read its notice. If GPU support needs the optional runtime, use the installer offered by the app and wait for verification."
-        },
-        {
-          "title": "Choose CPU, GPU, or Auto",
-          "body": "Use the model’s Processor control. Auto prefers a supported GPU and can fall back to CPU when GPU startup is unavailable. A GPU label is not proof of better speed."
-        },
-        {
-          "title": "Run a comparison",
-          "body": "Use the benchmark controls for CPU, GPU, or both when available. Compare prompt processing and generation, inspect the results, and apply the settings you actually want."
-        }
-      ],
-      "outcome": "You have measured results for the selected model/device and a saved processor/thread choice.",
-      "limits": [
-        "Vulkan GPU support depends on device drivers, architecture, build, and runtime availability. GPU can be slower or less stable than CPU.",
-        "Benchmarks create heat and use battery. Performance changes with model size, context, temperature, and other running apps."
-      ],
-      "fixes": [
-        {
-          "problem": "GPU is unavailable or fails",
-          "solution": "Read the reported reason, check the optional runtime installation, and choose CPU. Report the device/build details if you can reproduce a GPU failure."
-        }
-      ],
-      "related": [
-        "local-limits",
-        "local-download",
-        "troubleshooting"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Open local performance"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalPerformanceSection.kt",
-        "ui/settings/LocalBenchmarkScreen.kt",
-        "ui/settings/LocalAccelerationPanel.kt",
-        "ui/settings/LocalGpuSupportCard.kt",
-        "local/LocalAccelerationPolicy.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-vision",
-      "category": "local",
-      "title": "Give a compatible local model image support",
-      "summary": "Use the matching vision companion file when required.",
-      "location": "Settings → Local models → custom model → Image support.",
-      "before": [
-        "A vision-capable model supported by the local runtime.",
-        "A supported download link for the matching vision projector/mmproj .gguf file for that exact model."
-      ],
-      "steps": [
-        {
-          "title": "Check compatibility",
-          "body": "Read the model’s original documentation. A text-only model cannot understand images just because a projector file is present."
-        },
-        {
-          "title": "Open Image support",
-          "body": "Use the custom model’s Image support control. Paste the matching projector’s download link in Vision file link (.gguf); this dialog downloads the companion rather than opening a local-file picker."
-        },
-        {
-          "title": "Install the companion",
-          "body": "Choose Add vision file and wait for the download and checks to finish. The projector adds storage and memory requirements."
-        },
-        {
-          "title": "Test a simple image",
-          "body": "Load/select the model, attach a clear small image, and ask one question about it. Confirm that the app/provider reports image support."
-        }
-      ],
-      "outcome": "A supported vision model can receive image input with its installed companion files.",
-      "limits": [
-        "Projectors must match their base model and runtime. Arbitrary mmproj files are not universal adapters.",
-        "Image processing costs memory and time; not all local architectures or image tasks are supported."
-      ],
-      "fixes": [
-        {
-          "problem": "The image is rejected or the reply is nonsense",
-          "solution": "Check the model/projector match and runtime support, reduce input size if appropriate, or use another image-capable model."
-        }
-      ],
-      "related": [
-        "local-files",
-        "chat-attachments",
-        "local-limits"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Manage image support"
-        }
-      ],
-      "sources": [
-        "ui/settings/ProjectorDialog.kt",
-        "local/LocalModelManager.kt",
-        "local/LocalModelProvider.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-manage",
-      "category": "local",
-      "title": "Stop, unload, resume, or remove a model",
-      "summary": "Understand which action frees memory and which frees storage.",
-      "location": "Settings → Local models → My models and Options.",
-      "before": [
-        "Wait for or stop any request using the model before changing it."
-      ],
-      "steps": [
-        {
-          "title": "Stop and unload to free RAM",
-          "body": "Use the model’s stop/unload control and wait for it to finish. The downloaded files remain installed so you can load them again later."
-        },
-        {
-          "title": "Resume a paused download",
-          "body": "Find the paused transfer and choose Resume. Discard removes the partial content when you no longer want that download."
-        },
-        {
-          "title": "Remove to free storage",
-          "body": "Use Remove/uninstall on the model you no longer need and read the confirmation. You will need to import/download it again to use it later."
-        },
-        {
-          "title": "Review storage and options",
-          "body": "Use local-model storage controls for paused files or leftovers. Options also contains the system/tools-context preference; enabling that adds context and is not proof that a small model can use tools reliably."
-        }
-      ],
-      "outcome": "You can reclaim RAM, resume a transfer, or remove model storage using the intended action.",
-      "limits": [
-        "Stopping generation and unloading model memory are different from deleting the installed weights.",
-        "Local model binaries are excluded from settings backups; back up or keep your original source files separately."
-      ],
-      "fixes": [
-        {
-          "problem": "The phone still feels memory constrained",
-          "solution": "Wait for unloading, close other memory-heavy apps, and review the device memory display. Choose a smaller model/context on the next load."
-        }
-      ],
-      "related": [
-        "local-download",
-        "local-limits",
-        "storage-cleanup"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Manage installed models"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "ui/settings/LocalModelManagementUi.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "workspaces",
@@ -5155,8 +4741,7 @@
       ],
       "related": [
         "chat-backup",
-        "key-controls",
-        "local-manage"
+        "key-controls"
       ],
       "actions": [
         {
@@ -5384,7 +4969,6 @@
         }
       ],
       "related": [
-        "local-manage",
         "linux-packages",
         "settings-backup"
       ],
@@ -5442,8 +5026,7 @@
       ],
       "related": [
         "api-billing",
-        "context-limits",
-        "local-performance"
+        "context-limits"
       ],
       "actions": [
         {
@@ -5774,7 +5357,6 @@
         "core/ChatExperience.kt",
         "tools/Tool.kt",
         "agent/AgentEngine.kt",
-        "local/LocalModelProvider.kt",
         "data/env/DeviceAccessPolicy.kt"
       ],
       "keywords": ""

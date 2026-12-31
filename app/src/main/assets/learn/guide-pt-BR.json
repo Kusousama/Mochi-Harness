@@ -16,11 +16,6 @@
       "description": "Pergunte, explore, anexe arquivos e personalize as conversas."
     },
     {
-      "id": "local",
-      "title": "Modelos locais",
-      "description": "Baixe e execute modelos suportados em seu próprio dispositivo."
-    },
-    {
       "id": "code",
       "title": "Código e projetos",
       "description": "Trabalhe com arquivos, comandos, alterações e verificações de projetos."
@@ -775,7 +770,6 @@
       ],
       "related": [
         "add-provider",
-        "local-download",
         "key-controls"
       ],
       "actions": [
@@ -891,7 +885,6 @@
       ],
       "related": [
         "planning-fallback",
-        "local-limits",
         "usage"
       ],
       "actions": [
@@ -1858,413 +1851,6 @@
       ],
       "keywords": "",
       "example": "Mude o aplicativo para o modo escuro e mostre o que mudou."
-    },
-    {
-      "id": "local-download",
-      "category": "local",
-      "title": "Escolha e baixe um modelo local",
-      "summary": "Comece com um modelo em que seu telefone tenha espaço para funcionar.",
-      "location": "Configurações → Modelos locais → Explorar.",
-      "before": [
-        "Uma arquitetura de dispositivo compatível, armazenamento gratuito suficiente e RAM disponível.",
-        "Acesso à Internet para o primeiro download."
-      ],
-      "steps": [
-        {
-          "title": "Verifique seu dispositivo",
-          "body": "Abra as informações do dispositivo do modelo local e leia as estimativas de memória/armazenamento. Um modelo quantizado menor é mais fácil de testar do que o maior download disponível."
-        },
-        {
-          "title": "Navegar Explorar",
-          "body": "Use modelos recomendados ou pesquisa Hugging Face. Escolha o formato e leia os detalhes do modelo, licença, recursos estimados e avisos de compatibilidade."
-        },
-        {
-          "title": "Baixe e espere",
-          "body": "Inicie o download e aceite o aviso de recurso se pretende continuar. Acompanhe-o em Meus modelos. Uma transferência pausada pode ser retomada; descartá-lo remove seus arquivos parciais."
-        },
-        {
-          "title": "Carregue-o para uma conversa",
-          "body": "Após a instalação, use a ação selecionar/carregar do modelo. Aguarde o término do carregamento, depois escolha o modelo local em uma conversa e envie uma mensagem curta."
-        }
-      ],
-      "outcome": "O modelo aparece em Meus modelos e pode responder localmente após ser carregado.",
-      "limits": [
-        "Os arquivos instalados ainda precisam ser carregados na memória. O tamanho do download por si só não indica o RAM necessário.",
-        "A inferência local pode funcionar off-line após a configuração, mas a pesquisa na Web, os downloads, os provedores externos e os serviços conectados ainda precisam de suas próprias conexões."
-      ],
-      "fixes": [
-        {
-          "problem": "O modelo baixa, mas não consegue carregar",
-          "solution": "Feche aplicativos com muita memória, reduza os limites de contexto/resposta ou escolha um modelo compatível menor. Leia o aviso de recurso em vez de tentar novamente."
-        }
-      ],
-      "related": [
-        "local-link",
-        "local-files",
-        "local-limits",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Explorar modelos locais"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelCatalog.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-link",
-      "category": "local",
-      "title": "Adicionar um modelo de um link Hugging Face",
-      "summary": "Importe um modelo compatível que não esteja nas recomendações.",
-      "location": "Configurações → Modelos locais → Explorar → adicionar link de modelo.",
-      "before": [
-        "Um link de modelo/repositório com suporte público e sua licença.",
-        "Espaço suficiente para downloads e quaisquer arquivos de trabalho de conversão."
-      ],
-      "steps": [
-        {
-          "title": "Escolha o formato primeiro",
-          "body": "Escolha GGUF para um modelo GGUF quantizado compatível. Escolha Safetensors apenas para uma arquitetura que o importador possa manipular com seus arquivos de configuração e tokenizador."
-        },
-        {
-          "title": "Cole o link",
-          "body": "Abra a ação de importação de link e cole uma página de modelo Hugging Face ou um link direto de arquivo de modelo compatível. Deixe o aplicativo verificar os arquivos disponíveis."
-        },
-        {
-          "title": "Escolha a variante pretendida",
-          "body": "Para GGUF, selecione os pesos reais do modelo e a quantização desejada. Um projetor de visão é um arquivo complementar, não o modelo de linguagem principal. Leia o indicador de adequação de recursos."
-        },
-        {
-          "title": "Baixe e carregue",
-          "body": "Confirme a importação/download, aguarde a validação e a conclusão de qualquer conversão, encontre o modelo em Meus modelos e carregue-o."
-        }
-      ],
-      "outcome": "Uma entrada de modelo customizado será instalada e estará disponível para carregamento se seu formato e arquitetura forem suportados.",
-      "limits": [
-        "Um repositório contendo pesos não é prova de que o aplicativo pode executar essa arquitetura. Downloads fechados/privados podem exigir acesso que o fluxo de importação não fornece.",
-        "A importação de Safetensors pode envolver conversão; não é uma promessa de execução nativa para todos os formatos de modelo."
-      ],
-      "fixes": [
-        {
-          "problem": "Nenhum arquivo compatível foi encontrado",
-          "solution": "Verifique o link e o formato, escolha o repositório/arquivo correto ou use uma variante GGUF compatível."
-        }
-      ],
-      "related": [
-        "local-files",
-        "local-vision",
-        "local-limits"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Adicionar um link de modelo"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/CustomModelResolver.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": "módulos módulos locais pesos huggingface modelo link importação"
-    },
-    {
-      "id": "local-files",
-      "category": "local",
-      "title": "Importe GGUF ou Safetensors de seus arquivos",
-      "summary": "Use arquivos de modelo que você já baixou.",
-      "location": "Configurações → Modelos locais → Explorar → importar de arquivos.",
-      "before": [
-        "Para GGUF, um arquivo .gguf principal completo.",
-        "Para Safetensors, a pasta do modelo com todos os pesos, configurações e arquivos de tokenizer necessários."
-      ],
-      "steps": [
-        {
-          "title": "Escolha a ação de importação correta",
-          "body": "Escolha GGUF ou Safetensors no Explore e use seu controle de importação de arquivos/pastas. Android abre um seletor de sistema."
-        },
-        {
-          "title": "Conceda acesso ao arquivo pretendido",
-          "body": "Para GGUF, escolha o arquivo de pesos do modelo. Para Safetensors, escolha toda a pasta do modelo para que a configuração, o tokenizer e todos os fragmentos necessários possam ser inspecionados."
-        },
-        {
-          "title": "Aguarde cópias e verificações",
-          "body": "O aplicativo copia o conteúdo necessário no armazenamento do modelo e verifica os recursos. Safetensors pode precisar de conversão antes de ser instalado. Mantenha espaço livre suficiente para este trabalho."
-        },
-        {
-          "title": "Abra Meus modelos",
-          "body": "Encontre a entrada importada, revise suas configurações/detalhes e carregue-a. Mantenha as informações da licença original com seus arquivos de origem."
-        }
-      ],
-      "outcome": "Uma importação suportada aparece como um modelo local personalizado e pode ser carregada.",
-      "limits": [
-        "Escolher um fragmento Safetensors sem o restante da pasta do modelo é insuficiente.",
-        "ONNX, pacotes ZIP arbitrários, adaptadores LoRA, módulos APK e arquivos não relacionados não são intercambiáveis ​​com um modelo principal compatível."
-      ],
-      "fixes": [
-        {
-          "problem": "Importar relatórios de arquivos ausentes ou arquitetura não suportada",
-          "solution": "Forneça a pasta completa do modelo original ou escolha um modelo GGUF compatível. Renomear uma extensão de arquivo não converte um modelo."
-        }
-      ],
-      "related": [
-        "local-link",
-        "local-vision",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Importar arquivos de modelo local"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelDocuments.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": "módulos de módulo local importam arquivos off-line de safetensors gguf"
-    },
-    {
-      "id": "local-limits",
-      "category": "local",
-      "title": "Ajuste o contexto, as respostas e o pensamento local",
-      "summary": "Equilibre o contexto útil com a memória, o tempo e o calor.",
-      "location": "Configurações → Modelos locais → Meus modelos → configurações do modelo.",
-      "before": [
-        "Tenha um modelo compatível instalado."
-      ],
-      "steps": [
-        {
-          "title": "Defina a conversa e o tamanho da resposta",
-          "body": "Escolha o tamanho do contexto e o comprimento da resposta em tokens. Comece modestamente; contexto maior precisa de mais memória e pode tornar o processamento imediato mais lento."
-        },
-        {
-          "title": "Escolha o comportamento de pensamento",
-          "body": "Use Auto, Thinking ou Direct conforme oferecido. Auto segue a solicitação; o modelo/modelo ainda deve suportar o comportamento desejado."
-        },
-        {
-          "title": "Abra as configurações avançadas apenas quando necessário",
-          "body": "Ajuste o orçamento de entrada, os threads de geração e os threads de prompt. Mais fios nem sempre são mais rápidos e podem aumentar o calor."
-        },
-        {
-          "title": "Salve e compare",
-          "body": "Salve, carregue/recarregue o modelo conforme necessário e tente o mesmo prompt curto. Use Redefinir padrões se suas alterações piorarem o comportamento."
-        }
-      ],
-      "outcome": "O modelo usa seus limites salvos em cargas/solicitações subsequentes, dentro dos limites suportados pelo tempo de execução.",
-      "limits": [
-        "Os controles de pensamento não podem adicionar ou remover de forma confiável uma capacidade de raciocínio ausente do modelo/modelo.",
-        "Um grande contexto de modelo anunciado não significa que seu telefone tenha memória suficiente para usar tudo isso."
-      ],
-      "fixes": [
-        {
-          "problem": "As respostas são muito curtas ou o carregamento falha",
-          "solution": "Verifique os orçamentos de saída/entrada/contexto, reduza valores que consomem muita memória e tente novamente um prompt simples. Use a página de desempenho para medir em vez de adivinhar."
-        }
-      ],
-      "related": [
-        "local-performance",
-        "context-limits",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Ajustar um modelo local"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelCatalog.kt",
-        "local/LocalChatCodec.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-performance",
-      "category": "local",
-      "title": "CPU, GPU e desempenho real",
-      "summary": "Meça o dispositivo antes de escolher uma configuração de aceleração.",
-      "location": "Configurações → Modelos locais → Desempenho; configurações do modelo para escolha do processador.",
-      "before": [
-        "Um modelo local compatível instalado.",
-        "Recursos experimentais de modelo local ativados se você desejar os controles GPU."
-      ],
-      "steps": [
-        {
-          "title": "Leia o painel ao vivo",
-          "body": "Abra Desempenho para inspecionar o dispositivo/RAM disponível, processador e informações térmicas. Alguns dispositivos não expõem todas as leituras."
-        },
-        {
-          "title": "Habilite controles experimentais deliberadamente",
-          "body": "Use a opção experimental de modelo local e leia seu aviso. Se o suporte GPU precisar do tempo de execução opcional, use o instalador oferecido pelo aplicativo e aguarde a verificação."
-        },
-        {
-          "title": "Escolha CPU, GPU ou Automático",
-          "body": "Use o controle do processador do modelo. Auto prefere um GPU compatível e pode voltar para CPU quando a inicialização do GPU não estiver disponível. Uma etiqueta GPU não é prova de melhor velocidade."
-        },
-        {
-          "title": "Execute uma comparação",
-          "body": "Use os controles de benchmark para CPU, GPU ou ambos, quando disponíveis. Compare o processamento e a geração de prompts, inspecione os resultados e aplique as configurações que você realmente deseja."
-        }
-      ],
-      "outcome": "Você mediu os resultados para o modelo/dispositivo selecionado e uma escolha de processador/thread salva.",
-      "limits": [
-        "O suporte Vulkan GPU depende dos drivers de dispositivo, arquitetura, construção e disponibilidade de tempo de execução. GPU pode ser mais lento ou menos estável que CPU.",
-        "Os benchmarks criam calor e usam bateria. Mudanças de desempenho com tamanho do modelo, contexto, temperatura e outros aplicativos em execução."
-      ],
-      "fixes": [
-        {
-          "problem": "GPU não está disponível ou falha",
-          "solution": "Leia o motivo relatado, verifique a instalação do tempo de execução opcional e escolha CPU. Relate os detalhes do dispositivo/construção se você puder reproduzir uma falha GPU."
-        }
-      ],
-      "related": [
-        "local-limits",
-        "local-download",
-        "troubleshooting"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Abrir desempenho local"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalPerformanceSection.kt",
-        "ui/settings/LocalBenchmarkScreen.kt",
-        "ui/settings/LocalAccelerationPanel.kt",
-        "ui/settings/LocalGpuSupportCard.kt",
-        "local/LocalAccelerationPolicy.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-vision",
-      "category": "local",
-      "title": "Forneça suporte de imagem de modelo local compatível",
-      "summary": "Use o arquivo complementar de visão correspondente quando necessário.",
-      "location": "Configurações → Modelos locais → modelo personalizado → Suporte de imagem.",
-      "before": [
-        "Um modelo com capacidade de visão suportado pelo tempo de execução local.",
-        "Um link de download compatível para o arquivo Vision Projector/mmproj .gguf correspondente para esse modelo exato."
-      ],
-      "steps": [
-        {
-          "title": "Verifique a compatibilidade",
-          "body": "Leia a documentação original do modelo. Um modelo somente texto não consegue compreender imagens apenas porque um arquivo de projetor está presente."
-        },
-        {
-          "title": "Suporte para imagem aberta",
-          "body": "Use o controle de suporte de imagem do modelo personalizado. Cole o link de download do projetor correspondente no link do arquivo Vision (.gguf); esta caixa de diálogo baixa o complemento em vez de abrir um seletor de arquivo local."
-        },
-        {
-          "title": "Instale o companheiro",
-          "body": "Escolha Adicionar arquivo de visão e aguarde a conclusão do download e das verificações. O projetor adiciona requisitos de armazenamento e memória."
-        },
-        {
-          "title": "Teste uma imagem simples",
-          "body": "Carregue/selecione o modelo, anexe uma pequena imagem nítida e faça uma pergunta sobre ele. Confirme se o aplicativo/provedor relata suporte de imagem."
-        }
-      ],
-      "outcome": "Um modelo de visão compatível pode receber entrada de imagem com seus arquivos complementares instalados.",
-      "limits": [
-        "Os projetores devem corresponder ao modelo básico e ao tempo de execução. Arquivos mmproj arbitrários não são adaptadores universais.",
-        "O processamento de imagens custa memória e tempo; nem todas as arquiteturas locais ou tarefas de imagem são suportadas."
-      ],
-      "fixes": [
-        {
-          "problem": "A imagem foi rejeitada ou a resposta é absurda",
-          "solution": "Verifique a correspondência do modelo/projetor e o suporte ao tempo de execução, reduza o tamanho da entrada, se apropriado, ou use outro modelo com capacidade de imagem."
-        }
-      ],
-      "related": [
-        "local-files",
-        "chat-attachments",
-        "local-limits"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Gerenciar suporte de imagem"
-        }
-      ],
-      "sources": [
-        "ui/settings/ProjectorDialog.kt",
-        "local/LocalModelManager.kt",
-        "local/LocalModelProvider.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-manage",
-      "category": "local",
-      "title": "Parar, descarregar, retomar ou remover um modelo",
-      "summary": "Entenda qual ação libera memória e qual libera armazenamento.",
-      "location": "Configurações → Modelos locais → Meus modelos e Opções.",
-      "before": [
-        "Aguarde ou interrompa qualquer solicitação usando o modelo antes de alterá-lo."
-      ],
-      "steps": [
-        {
-          "title": "Pare e descarregue para liberar RAM",
-          "body": "Use o controle de parada/descarga do modelo e espere que ele termine. Os arquivos baixados permanecem instalados para que você possa carregá-los novamente mais tarde."
-        },
-        {
-          "title": "Retomar um download pausado",
-          "body": "Encontre a transferência pausada e escolha Retomar. Descartar remove o conteúdo parcial quando você não deseja mais aquele download."
-        },
-        {
-          "title": "Remover para armazenamento gratuito",
-          "body": "Use Remover/desinstalar no modelo que você não precisa mais e leia a confirmação. Você precisará importá-lo/baixar novamente para usá-lo mais tarde."
-        },
-        {
-          "title": "Revise o armazenamento e as opções",
-          "body": "Use controles de armazenamento de modelo local para arquivos pausados ou sobras. Options também contém a preferência de contexto de sistema/ferramentas; habilitação que adiciona contexto e não é prova de que um modelo pequeno pode usar ferramentas de maneira confiável."
-        }
-      ],
-      "outcome": "Você pode recuperar RAM, retomar uma transferência ou remover o armazenamento do modelo usando a ação pretendida.",
-      "limits": [
-        "Parar a geração e descarregar a memória do modelo é diferente de excluir os pesos instalados.",
-        "Os binários do modelo local são excluídos dos backups de configurações; faça backup ou mantenha seus arquivos de origem originais separadamente."
-      ],
-      "fixes": [
-        {
-          "problem": "O telefone ainda parece com memória limitada",
-          "solution": "Aguarde o descarregamento, feche outros aplicativos com muita memória e revise a exibição da memória do dispositivo. Escolha um modelo/contexto menor no próximo carregamento."
-        }
-      ],
-      "related": [
-        "local-download",
-        "local-limits",
-        "storage-cleanup"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Gerenciar modelos instalados"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "ui/settings/LocalModelManagementUi.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "workspaces",
@@ -5145,8 +4731,7 @@
       ],
       "related": [
         "chat-backup",
-        "key-controls",
-        "local-manage"
+        "key-controls"
       ],
       "actions": [
         {
@@ -5374,7 +4959,6 @@
         }
       ],
       "related": [
-        "local-manage",
         "linux-packages",
         "settings-backup"
       ],
@@ -5432,8 +5016,7 @@
       ],
       "related": [
         "api-billing",
-        "context-limits",
-        "local-performance"
+        "context-limits"
       ],
       "actions": [
         {
@@ -5764,7 +5347,6 @@
         "core/ChatExperience.kt",
         "tools/Tool.kt",
         "agent/AgentEngine.kt",
-        "local/LocalModelProvider.kt",
         "data/env/DeviceAccessPolicy.kt"
       ],
       "keywords": ""

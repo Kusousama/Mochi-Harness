@@ -133,6 +133,8 @@ object ThinkingSpecs {
         val entry = ModelsDev.entry(key, config.model)
         if (config.model.startsWith("kilo-auto/")) return automatic.copy(outputMax = entry?.outputTokens)
         if (modelEntry?.reasoning == false || entry?.reasoning == false) return none.copy(outputMax = entry?.outputTokens)
+        if (config.baseUrl.startsWith("local://"))
+            return Spec(Style.TOGGLE, listOf(ThinkingLevel.OFF, ThinkingLevel.HIGH))
         if (ChatGptProtocol.isProvider(config.id)) {
             val model = modelEntry ?: ModelEntry(config.model)
             val levels = ChatGptThinking.levels(model)

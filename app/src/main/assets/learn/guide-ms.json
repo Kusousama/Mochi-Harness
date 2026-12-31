@@ -16,11 +16,6 @@
       "description": "Tanya, teroka, lampirkan fail dan jadikan perbualan anda sendiri."
     },
     {
-      "id": "local",
-      "title": "Model tempatan",
-      "description": "Muat turun dan jalankan model yang disokong pada peranti anda sendiri."
-    },
-    {
       "id": "code",
       "title": "Kod & projek",
       "description": "Bekerja dengan fail, arahan, perubahan dan semakan projek."
@@ -775,7 +770,6 @@
       ],
       "related": [
         "add-provider",
-        "local-download",
         "key-controls"
       ],
       "actions": [
@@ -891,7 +885,6 @@
       ],
       "related": [
         "planning-fallback",
-        "local-limits",
         "usage"
       ],
       "actions": [
@@ -1858,413 +1851,6 @@
       ],
       "keywords": "",
       "example": "Tukar apl kepada mod gelap dan tunjukkan kepada saya perkara yang berubah."
-    },
-    {
-      "id": "local-download",
-      "category": "local",
-      "title": "Pilih dan muat turun model tempatan",
-      "summary": "Mulakan dengan model telefon anda mempunyai ruang untuk dijalankan.",
-      "location": "Tetapan → Model tempatan → Teroka.",
-      "before": [
-        "Seni bina peranti yang disokong, storan percuma yang mencukupi dan RAM yang tersedia.",
-        "Akses Internet untuk muat turun pertama."
-      ],
-      "steps": [
-        {
-          "title": "Semak peranti anda",
-          "body": "Buka maklumat peranti model tempatan dan baca anggaran memori/storan. Model terkuantisasi yang lebih kecil adalah lebih mudah untuk dicuba daripada muat turun terbesar yang tersedia."
-        },
-        {
-          "title": "Semak imbas Teroka",
-          "body": "Gunakan model yang disyorkan atau carian Hugging Face. Pilih format dan baca butiran model, lesen, anggaran sumber dan notis keserasian."
-        },
-        {
-          "title": "Muat turun dan tunggu",
-          "body": "Mulakan muat turun dan terima notis sumber jika anda berhasrat untuk meneruskan. Jejakinya dalam model Saya. Pemindahan yang dijeda boleh disambung semula; membuangnya mengalih keluar fail separanya."
-        },
-        {
-          "title": "Muatkannya untuk perbualan",
-          "body": "Selepas pemasangan, gunakan tindakan pilih/muat model. Tunggu pemuatan selesai, kemudian pilih model setempat dalam perbualan dan hantar mesej ringkas."
-        }
-      ],
-      "outcome": "Model muncul dalam Model saya dan boleh menjawab secara setempat selepas ia dimuatkan.",
-      "limits": [
-        "Fail yang dipasang masih perlu dimuatkan ke dalam memori. Saiz muat turun sahaja tidak memberitahu anda RAM yang diperlukan.",
-        "Inferens setempat boleh berfungsi di luar talian selepas persediaan, tetapi carian web, muat turun, pembekal luaran dan perkhidmatan yang disambungkan masih memerlukan sambungan mereka sendiri."
-      ],
-      "fixes": [
-        {
-          "problem": "Model memuat turun tetapi tidak boleh dimuatkan",
-          "solution": "Tutup apl berat memori, had konteks/balasan yang lebih rendah atau pilih model serasi yang lebih kecil. Baca amaran sumber dan bukannya mencuba semula berulang kali."
-        }
-      ],
-      "related": [
-        "local-link",
-        "local-files",
-        "local-limits",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Teroka model tempatan"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelCatalog.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-link",
-      "category": "local",
-      "title": "Tambah model daripada pautan Hugging Face",
-      "summary": "Import model serasi yang tiada dalam pengesyoran.",
-      "location": "Tetapan → Model tempatan → Teroka → tambah pautan model.",
-      "before": [
-        "Pautan model/repositori yang disokong awam dan lesennya.",
-        "Ruang yang mencukupi untuk muat turun dan sebarang fail berfungsi penukaran."
-      ],
-      "steps": [
-        {
-          "title": "Pilih format dahulu",
-          "body": "Pilih GGUF untuk model GGUF terkuantisasi yang serasi. Pilih Safetensors hanya untuk seni bina yang boleh dikendalikan oleh pengimport dengan fail konfigurasi dan tokenizernya."
-        },
-        {
-          "title": "Tampal pautan",
-          "body": "Buka tindakan import pautan dan tampal halaman model Hugging Face atau pautan fail model langsung yang disokong. Biarkan apl menyemak fail yang tersedia."
-        },
-        {
-          "title": "Pilih varian yang dimaksudkan",
-          "body": "Untuk GGUF, pilih berat dan kuantiti model sebenar yang anda mahukan. Projektor penglihatan ialah fail pendamping, bukan model bahasa utama. Baca penunjuk kesesuaian sumber."
-        },
-        {
-          "title": "Muat turun dan muatkan",
-          "body": "Sahkan import/muat turun, tunggu pengesahan dan sebarang penukaran selesai, kemudian cari model dalam Model saya dan muatkannya."
-        }
-      ],
-      "outcome": "Entri model tersuai dipasang dan tersedia untuk dimuatkan jika format dan seni binanya disokong.",
-      "limits": [
-        "Repositori yang mengandungi pemberat bukanlah bukti bahawa apl boleh menjalankan seni bina tersebut. Muat turun berpagar/peribadi mungkin memerlukan akses yang tidak diberikan oleh aliran import.",
-        "Import Safetensors boleh melibatkan penukaran; ia bukan janji pelaksanaan asli untuk setiap format model."
-      ],
-      "fixes": [
-        {
-          "problem": "Tiada fail yang disokong ditemui",
-          "solution": "Semak pautan dan format, pilih repositori/fail yang betul atau gunakan varian GGUF yang disokong sebaliknya."
-        }
-      ],
-      "related": [
-        "local-files",
-        "local-vision",
-        "local-limits"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Tambahkan pautan model"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/CustomModelResolver.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": "modul tempatan modul pemberat huggingface model pautan import"
-    },
-    {
-      "id": "local-files",
-      "category": "local",
-      "title": "Import GGUF atau Safetensors daripada fail anda",
-      "summary": "Gunakan fail model yang telah anda muat turun.",
-      "location": "Tetapan → Model tempatan → Teroka → import daripada fail.",
-      "before": [
-        "Untuk GGUF, fail .gguf utama yang lengkap.",
-        "Untuk Safetensors, folder model dengan semua fail pemberat, konfigurasi dan tokenizer yang diperlukan."
-      ],
-      "steps": [
-        {
-          "title": "Pilih tindakan import yang betul",
-          "body": "Pilih GGUF atau Safetensors dalam Teroka dan gunakan kawalan import fail/foldernya. Android membuka pemilih sistem."
-        },
-        {
-          "title": "Berikan akses fail yang dimaksudkan",
-          "body": "Untuk GGUF, pilih fail berat model. Untuk Safetensors, pilih keseluruhan folder model supaya konfigurasi, tokenizer dan setiap serpihan yang diperlukan boleh diperiksa."
-        },
-        {
-          "title": "Tunggu untuk menyalin dan menyemak",
-          "body": "Apl menyalin kandungan yang diperlukan ke dalam storan model dan menyemak sumber. Safetensors mungkin memerlukan penukaran sebelum ia boleh dipasang. Simpan ruang kosong yang mencukupi untuk kerja ini."
-        },
-        {
-          "title": "Buka model Saya",
-          "body": "Cari masukan yang diimport, semak tetapan/butirannya dan muatkannya. Simpan maklumat lesen asal dengan fail sumber anda."
-        }
-      ],
-      "outcome": "Import yang disokong muncul sebagai model tempatan tersuai dan boleh dimuatkan.",
-      "limits": [
-        "Memilih satu serpihan Safetensors tanpa seluruh folder model adalah tidak mencukupi.",
-        "ONNX, pakej ZIP sewenang-wenangnya, penyesuai LoRA, modul APK dan fail yang tidak berkaitan tidak boleh ditukar ganti dengan model utama yang disokong."
-      ],
-      "fixes": [
-        {
-          "problem": "Import laporan kehilangan fail atau seni bina yang tidak disokong",
-          "solution": "Bekalkan folder model asal yang lengkap, atau pilih model GGUF yang disokong. Menamakan semula sambungan fail tidak menukar model."
-        }
-      ],
-      "related": [
-        "local-link",
-        "local-vision",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Import fail model tempatan"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelDocuments.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": "modul modul tempatan mengimport fail luar talian safetensors gguf"
-    },
-    {
-      "id": "local-limits",
-      "category": "local",
-      "title": "Selaraskan konteks, balasan dan pemikiran setempat",
-      "summary": "Seimbangkan konteks yang berguna terhadap ingatan, masa dan haba.",
-      "location": "Tetapan → Model tempatan → Model saya → tetapan model.",
-      "before": [
-        "Pasang model yang serasi."
-      ],
-      "steps": [
-        {
-          "title": "Tetapkan saiz perbualan dan balasan",
-          "body": "Pilih saiz konteks dan panjang balasan dalam token. Mulakan secara sederhana; konteks yang lebih besar memerlukan lebih banyak memori dan boleh membuat pemprosesan segera lebih perlahan."
-        },
-        {
-          "title": "Pilih tingkah laku berfikir",
-          "body": "Gunakan Auto, Berfikir atau Terus seperti yang ditawarkan. Auto mengikut permintaan; model/template mesti masih menyokong tingkah laku yang diingini."
-        },
-        {
-          "title": "Buka tetapan lanjutan hanya seperti yang diperlukan",
-          "body": "Laraskan belanjawan input, urutan penjanaan dan urutan gesaan. Lebih banyak benang tidak selalunya lebih laju dan boleh meningkatkan haba."
-        },
-        {
-          "title": "Simpan dan bandingkan",
-          "body": "Simpan, muatkan/muat semula model seperti yang diperlukan dan cuba gesaan pendek yang sama. Gunakan Tetapan Semula lalai jika perubahan anda memburukkan tingkah laku."
-        }
-      ],
-      "outcome": "Model menggunakan had tersimpan anda pada beban/permintaan berikutnya, dalam had masa jalan yang disokong.",
-      "limits": [
-        "Kawalan pemikiran tidak boleh menambah atau mengalih keluar keupayaan penaakulan yang tidak terdapat dalam model/templat dengan pasti.",
-        "Konteks model yang diiklankan yang besar tidak bermakna telefon anda mempunyai memori yang mencukupi untuk menggunakan kesemuanya."
-      ],
-      "fixes": [
-        {
-          "problem": "Balasan sangat pendek atau gagal dimuatkan",
-          "solution": "Semak belanjawan output/input/konteks, kurangkan nilai memori yang berat, dan cuba semula gesaan mudah. Gunakan halaman prestasi untuk mengukur dan bukannya meneka."
-        }
-      ],
-      "related": [
-        "local-performance",
-        "context-limits",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Tala model tempatan"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelCatalog.kt",
-        "local/LocalChatCodec.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-performance",
-      "category": "local",
-      "title": "CPU, GPU dan prestasi sebenar",
-      "summary": "Ukur peranti sebelum memilih tetapan pecutan.",
-      "location": "Tetapan → Model tempatan → Prestasi; tetapan model untuk pilihan pemproses.",
-      "before": [
-        "Model tempatan serasi yang dipasang.",
-        "Ciri model tempatan percubaan didayakan jika anda mahukan kawalan GPU."
-      ],
-      "steps": [
-        {
-          "title": "Baca papan pemuka langsung",
-          "body": "Buka Prestasi untuk memeriksa peranti yang tersedia/RAM, pemproses dan maklumat terma. Sesetengah peranti tidak mendedahkan setiap bacaan."
-        },
-        {
-          "title": "Dayakan kawalan percubaan dengan sengaja",
-          "body": "Gunakan suis model tempatan eksperimen dan baca notisnya. Jika sokongan GPU memerlukan masa jalan pilihan, gunakan pemasang yang ditawarkan oleh apl dan tunggu untuk pengesahan."
-        },
-        {
-          "title": "Pilih CPU, GPU atau Auto",
-          "body": "Gunakan kawalan Pemproses model. Auto lebih suka GPU yang disokong dan boleh kembali kepada CPU apabila permulaan GPU tidak tersedia. Label GPU bukan bukti kelajuan yang lebih baik."
-        },
-        {
-          "title": "Jalankan perbandingan",
-          "body": "Gunakan kawalan penanda aras untuk CPU, GPU, atau kedua-duanya apabila tersedia. Bandingkan pemprosesan dan penjanaan segera, periksa keputusan dan gunakan tetapan yang anda mahukan."
-        }
-      ],
-      "outcome": "Anda telah mengukur hasil untuk model/peranti yang dipilih dan pilihan pemproses/benang yang disimpan.",
-      "limits": [
-        "Sokongan Vulkan GPU bergantung pada pemacu peranti, seni bina, binaan dan ketersediaan masa jalan. GPU boleh menjadi lebih perlahan atau kurang stabil daripada CPU.",
-        "Penanda aras mencipta haba dan menggunakan bateri. Perubahan prestasi dengan saiz model, konteks, suhu dan apl lain yang sedang berjalan."
-      ],
-      "fixes": [
-        {
-          "problem": "GPU tidak tersedia atau gagal",
-          "solution": "Baca sebab yang dilaporkan, semak pemasangan masa jalan pilihan, dan pilih CPU. Laporkan butiran peranti/bina jika anda boleh menghasilkan semula kegagalan GPU."
-        }
-      ],
-      "related": [
-        "local-limits",
-        "local-download",
-        "troubleshooting"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Buka prestasi tempatan"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalPerformanceSection.kt",
-        "ui/settings/LocalBenchmarkScreen.kt",
-        "ui/settings/LocalAccelerationPanel.kt",
-        "ui/settings/LocalGpuSupportCard.kt",
-        "local/LocalAccelerationPolicy.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-vision",
-      "category": "local",
-      "title": "Berikan sokongan imej model tempatan yang serasi",
-      "summary": "Gunakan fail pengiring penglihatan yang sepadan apabila diperlukan.",
-      "location": "Tetapan → Model tempatan → model tersuai → Sokongan imej.",
-      "before": [
-        "Model berkemampuan penglihatan yang disokong oleh masa jalan tempatan.",
-        "Pautan muat turun yang disokong untuk fail projektor penglihatan/mmproj .gguf yang sepadan untuk model yang tepat itu."
-      ],
-      "steps": [
-        {
-          "title": "Semak keserasian",
-          "body": "Baca dokumentasi asal model. Model teks sahaja tidak boleh memahami imej hanya kerana fail projektor hadir."
-        },
-        {
-          "title": "Buka sokongan Imej",
-          "body": "Gunakan kawalan sokongan Imej model tersuai. Tampalkan pautan muat turun projektor yang sepadan dalam pautan fail Vision (.gguf); dialog ini memuat turun pengiring dan bukannya membuka pemilih fail setempat."
-        },
-        {
-          "title": "Pasang pendamping",
-          "body": "Pilih Tambah fail penglihatan dan tunggu muat turun dan semakan selesai. Projektor menambah keperluan storan dan memori."
-        },
-        {
-          "title": "Uji imej mudah",
-          "body": "Muatkan/pilih model, lampirkan imej kecil yang jelas, dan tanya satu soalan mengenainya. Sahkan bahawa apl/pembekal melaporkan sokongan imej."
-        }
-      ],
-      "outcome": "Model penglihatan yang disokong boleh menerima input imej dengan fail pasangannya yang dipasang.",
-      "limits": [
-        "Projektor mesti sepadan dengan model asas dan masa jalannya. Fail mmproj sewenang-wenangnya bukan penyesuai universal.",
-        "Pemprosesan imej memerlukan memori dan masa; tidak semua seni bina tempatan atau tugas imej disokong."
-      ],
-      "fixes": [
-        {
-          "problem": "Gambar ditolak atau balasannya mengarut",
-          "solution": "Semak padanan model/projektor dan sokongan masa jalan, kurangkan saiz input jika sesuai, atau gunakan model berkeupayaan imej lain."
-        }
-      ],
-      "related": [
-        "local-files",
-        "chat-attachments",
-        "local-limits"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Urus sokongan imej"
-        }
-      ],
-      "sources": [
-        "ui/settings/ProjectorDialog.kt",
-        "local/LocalModelManager.kt",
-        "local/LocalModelProvider.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-manage",
-      "category": "local",
-      "title": "Hentikan, punggah, sambung semula atau alih keluar model",
-      "summary": "Fahami tindakan mana yang membebaskan memori dan mana yang membebaskan storan.",
-      "location": "Tetapan → Model tempatan → Model dan Pilihan saya.",
-      "before": [
-        "Tunggu atau hentikan sebarang permintaan menggunakan model sebelum menukarnya."
-      ],
-      "steps": [
-        {
-          "title": "Berhenti dan bongkar untuk membebaskan RAM",
-          "body": "Gunakan kawalan henti/punggah model dan tunggu sehingga ia selesai. Fail yang dimuat turun kekal dipasang supaya anda boleh memuatkannya semula kemudian."
-        },
-        {
-          "title": "Sambung semula muat turun yang dijeda",
-          "body": "Cari pemindahan yang dijeda dan pilih Sambung semula. Buang mengalih keluar sebahagian kandungan apabila anda tidak mahu muat turun itu lagi."
-        },
-        {
-          "title": "Alih keluar ke storan percuma",
-          "body": "Gunakan Alih keluar/nyahpasang pada model yang anda tidak perlukan lagi dan baca pengesahan. Anda perlu mengimport/memuat turunnya semula untuk menggunakannya kemudian."
-        },
-        {
-          "title": "Semak storan dan pilihan",
-          "body": "Gunakan kawalan storan model tempatan untuk fail yang dijeda atau sisa. Pilihan juga mengandungi keutamaan sistem/alat-konteks; membolehkan yang menambah konteks dan bukan bukti bahawa model kecil boleh menggunakan alatan dengan pasti."
-        }
-      ],
-      "outcome": "Anda boleh menuntut semula RAM, menyambung semula pemindahan atau mengalih keluar storan model menggunakan tindakan yang dimaksudkan.",
-      "limits": [
-        "Menghentikan penjanaan dan pemunggahan memori model adalah berbeza daripada memadam pemberat yang dipasang.",
-        "Perduaan model tempatan dikecualikan daripada sandaran tetapan; sandarkan atau simpan fail sumber asal anda secara berasingan."
-      ],
-      "fixes": [
-        {
-          "problem": "Telefon masih terasa ingatan terhad",
-          "solution": "Tunggu untuk memunggah, tutup aplikasi berat memori lain dan semak paparan memori peranti. Pilih model/konteks yang lebih kecil pada beban seterusnya."
-        }
-      ],
-      "related": [
-        "local-download",
-        "local-limits",
-        "storage-cleanup"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Urus model yang dipasang"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "ui/settings/LocalModelManagementUi.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "workspaces",
@@ -5145,8 +4731,7 @@
       ],
       "related": [
         "chat-backup",
-        "key-controls",
-        "local-manage"
+        "key-controls"
       ],
       "actions": [
         {
@@ -5374,7 +4959,6 @@
         }
       ],
       "related": [
-        "local-manage",
         "linux-packages",
         "settings-backup"
       ],
@@ -5432,8 +5016,7 @@
       ],
       "related": [
         "api-billing",
-        "context-limits",
-        "local-performance"
+        "context-limits"
       ],
       "actions": [
         {
@@ -5764,7 +5347,6 @@
         "core/ChatExperience.kt",
         "tools/Tool.kt",
         "agent/AgentEngine.kt",
-        "local/LocalModelProvider.kt",
         "data/env/DeviceAccessPolicy.kt"
       ],
       "keywords": ""

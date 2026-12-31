@@ -40,7 +40,7 @@ object ProviderHeaders {
 
     fun editable(config: ProviderConfig): Boolean = config.id != HarnessProvider.ID &&
         !com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(config.id) &&
-        !config.baseUrl.startsWith("local://")
+        !config.id.startsWith("local-model:") && !config.baseUrl.startsWith("local://")
 
     fun apply(
         builder: Request.Builder,

@@ -16,11 +16,6 @@
       "description": "Hỏi, khám phá, đính kèm tệp và tạo cuộc trò chuyện của riêng bạn."
     },
     {
-      "id": "local",
-      "title": "Mô hình địa phương",
-      "description": "Tải xuống và chạy các mô hình được hỗ trợ trên thiết bị của riêng bạn."
-    },
-    {
       "id": "code",
       "title": "Mã & dự án",
       "description": "Làm việc với các tập tin, lệnh, thay đổi và kiểm tra dự án."
@@ -775,7 +770,6 @@
       ],
       "related": [
         "add-provider",
-        "local-download",
         "key-controls"
       ],
       "actions": [
@@ -891,7 +885,6 @@
       ],
       "related": [
         "planning-fallback",
-        "local-limits",
         "usage"
       ],
       "actions": [
@@ -1858,413 +1851,6 @@
       ],
       "keywords": "",
       "example": "Chuyển ứng dụng sang chế độ tối và cho tôi biết những gì đã thay đổi."
-    },
-    {
-      "id": "local-download",
-      "category": "local",
-      "title": "Chọn và tải xuống mô hình cục bộ",
-      "summary": "Bắt đầu với một kiểu điện thoại của bạn có chỗ để chạy.",
-      "location": "Cài đặt → Mô hình cục bộ → Khám phá.",
-      "before": [
-        "Kiến trúc thiết bị được hỗ trợ, đủ bộ nhớ miễn phí và RAM có sẵn.",
-        "Truy cập Internet cho lần tải xuống đầu tiên."
-      ],
-      "steps": [
-        {
-          "title": "Kiểm tra thiết bị của bạn",
-          "body": "Mở thông tin thiết bị kiểu cục bộ và đọc ước tính bộ nhớ/bộ nhớ. Một mô hình lượng tử hóa nhỏ hơn sẽ dễ thử hơn so với mô hình tải xuống lớn nhất hiện có."
-        },
-        {
-          "title": "Duyệt Khám phá",
-          "body": "Sử dụng các mẫu được đề xuất hoặc tìm kiếm Hugging Face. Chọn định dạng và đọc chi tiết mô hình, giấy phép, tài nguyên ước tính và thông báo tương thích."
-        },
-        {
-          "title": "Tải xuống và chờ đợi",
-          "body": "Bắt đầu tải xuống và chấp nhận thông báo tài nguyên nếu bạn có ý định tiếp tục. Theo dõi nó trong Mô hình của tôi. Quá trình chuyển bị tạm dừng có thể được tiếp tục; loại bỏ nó sẽ loại bỏ các tập tin một phần của nó."
-        },
-        {
-          "title": "Tải nó cho một cuộc trò chuyện",
-          "body": "Sau khi cài đặt, hãy sử dụng hành động chọn/tải của mô hình. Đợi tải xong, sau đó chọn mô hình cục bộ trong cuộc trò chuyện và gửi tin nhắn ngắn."
-        }
-      ],
-      "outcome": "Mô hình xuất hiện trong Mô hình của tôi và có thể trả lời cục bộ sau khi được tải.",
-      "limits": [
-        "Các tập tin đã cài đặt vẫn cần được tải vào bộ nhớ. Chỉ kích thước tải xuống không cho bạn biết RAM cần thiết.",
-        "Suy luận cục bộ có thể hoạt động ngoại tuyến sau khi thiết lập, nhưng tìm kiếm trên web, nội dung tải xuống, nhà cung cấp bên ngoài và các dịch vụ được kết nối vẫn cần có kết nối riêng."
-      ],
-      "fixes": [
-        {
-          "problem": "Tải mô hình xuống nhưng không tải được",
-          "solution": "Đóng các ứng dụng chiếm nhiều bộ nhớ, giảm giới hạn ngữ cảnh/trả lời hoặc chọn kiểu máy tương thích nhỏ hơn. Đọc cảnh báo tài nguyên thay vì thử lại nhiều lần."
-        }
-      ],
-      "related": [
-        "local-link",
-        "local-files",
-        "local-limits",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Khám phá các mô hình địa phương"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelCatalog.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-link",
-      "category": "local",
-      "title": "Thêm mô hình từ liên kết Hugging Face",
-      "summary": "Nhập một mô hình tương thích không có trong đề xuất.",
-      "location": "Cài đặt → Mô hình cục bộ → Khám phá → thêm liên kết mô hình.",
-      "before": [
-        "Một liên kết mô hình/kho lưu trữ được hỗ trợ công khai và giấy phép của nó.",
-        "Đủ dung lượng để tải xuống và mọi tệp hoạt động chuyển đổi."
-      ],
-      "steps": [
-        {
-          "title": "Chọn định dạng đầu tiên",
-          "body": "Chọn GGUF cho mẫu GGUF được lượng tử hóa tương thích. Chỉ chọn Safetensors cho kiến ​​trúc mà nhà nhập khẩu có thể xử lý bằng các tệp cấu hình và mã thông báo của nó."
-        },
-        {
-          "title": "Dán liên kết",
-          "body": "Mở hành động nhập liên kết và dán trang mô hình Hugging Face hoặc liên kết tệp mô hình trực tiếp được hỗ trợ. Hãy để ứng dụng kiểm tra các tập tin có sẵn."
-        },
-        {
-          "title": "Chọn biến thể dự định",
-          "body": "Đối với GGUF, hãy chọn trọng số và lượng tử hóa mô hình thực tế mà bạn muốn. Máy chiếu thị giác là một tệp đồng hành, không phải là mô hình ngôn ngữ chính. Đọc chỉ báo phù hợp với nguồn lực."
-        },
-        {
-          "title": "Tải xuống và tải",
-          "body": "Xác nhận quá trình nhập/tải xuống, đợi xác thực và mọi chuyển đổi hoàn tất, sau đó tìm mô hình trong Mô hình của tôi và tải mô hình đó."
-        }
-      ],
-      "outcome": "Một mục mô hình tùy chỉnh được cài đặt và có sẵn để tải nếu định dạng và kiến ​​trúc của nó được hỗ trợ.",
-      "limits": [
-        "Kho lưu trữ chứa trọng số không phải là bằng chứng cho thấy ứng dụng có thể chạy kiến ​​trúc đó. Tải xuống được kiểm soát/riêng tư có thể yêu cầu quyền truy cập mà luồng nhập không cung cấp.",
-        "Nhập Safetensors có thể liên quan đến chuyển đổi; nó không phải là lời hứa về khả năng thực thi tự nhiên cho mọi định dạng mô hình."
-      ],
-      "fixes": [
-        {
-          "problem": "Không tìm thấy tập tin được hỗ trợ",
-          "solution": "Kiểm tra liên kết và định dạng, chọn kho lưu trữ/tệp chính xác hoặc sử dụng biến thể GGUF được hỗ trợ thay thế."
-        }
-      ],
-      "related": [
-        "local-files",
-        "local-vision",
-        "local-limits"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Thêm liên kết mô hình"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/CustomModelResolver.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": "mô-đun mô-đun cục bộ trọng số mô hình ôm mặt nhập liên kết"
-    },
-    {
-      "id": "local-files",
-      "category": "local",
-      "title": "Nhập GGUF hoặc Safetensors từ các tệp của bạn",
-      "summary": "Sử dụng các tệp mô hình bạn đã tải xuống.",
-      "location": "Cài đặt → Mô hình cục bộ → Khám phá → nhập từ tệp.",
-      "before": [
-        "Đối với GGUF, một tệp .gguf chính hoàn chỉnh.",
-        "Đối với Safetensors, thư mục mô hình có tất cả các tệp trọng số, cấu hình và mã thông báo cần thiết."
-      ],
-      "steps": [
-        {
-          "title": "Chọn hành động nhập chính xác",
-          "body": "Chọn GGUF hoặc Safetensors trong Khám phá và sử dụng điều khiển nhập tệp/thư mục của nó. Android mở bộ chọn hệ thống."
-        },
-        {
-          "title": "Cấp quyền truy cập tệp dự định",
-          "body": "Đối với GGUF, chọn tệp trọng lượng mô hình. Đối với Safetensors, hãy chọn toàn bộ thư mục mô hình để có thể kiểm tra cấu hình, mã thông báo và mọi phân đoạn cần thiết."
-        },
-        {
-          "title": "Chờ sao chép và kiểm tra",
-          "body": "Ứng dụng sao chép nội dung cần thiết vào bộ lưu trữ mô hình và kiểm tra tài nguyên. Safetensors có thể cần chuyển đổi trước khi cài đặt. Giữ đủ không gian trống cho công việc này."
-        },
-        {
-          "title": "Mở Mô hình của tôi",
-          "body": "Tìm mục đã nhập, xem lại cài đặt/chi tiết của nó và tải nó. Giữ thông tin giấy phép ban đầu với các tập tin nguồn của bạn."
-        }
-      ],
-      "outcome": "Quá trình nhập được hỗ trợ sẽ xuất hiện dưới dạng mô hình cục bộ tùy chỉnh và có thể được tải.",
-      "limits": [
-        "Chọn một phân đoạn Safetensors mà không có phần còn lại của thư mục mô hình là không đủ.",
-        "ONNX, các gói ZIP tùy ý, bộ điều hợp LoRA, mô-đun APK và các tệp không liên quan không thể thay thế được với mô hình chính được hỗ trợ."
-      ],
-      "fixes": [
-        {
-          "problem": "Nhập báo cáo các tệp bị thiếu hoặc kiến trúc không được hỗ trợ",
-          "solution": "Cung cấp thư mục mô hình gốc hoàn chỉnh hoặc chọn mô hình GGUF được hỗ trợ. Đổi tên phần mở rộng tệp không chuyển đổi mô hình."
-        }
-      ],
-      "related": [
-        "local-link",
-        "local-vision",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Nhập tệp mô hình cục bộ"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelDocuments.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": "mô-đun cục bộ mô-đun nhập các tập tin ngoại tuyến gguf của safetensor"
-    },
-    {
-      "id": "local-limits",
-      "category": "local",
-      "title": "Điều chỉnh bối cảnh địa phương, câu trả lời và suy nghĩ",
-      "summary": "Cân bằng bối cảnh hữu ích với trí nhớ, thời gian và sức nóng.",
-      "location": "Cài đặt → Mô hình cục bộ → Mô hình của tôi → cài đặt mô hình.",
-      "before": [
-        "Đã cài đặt một mô hình tương thích."
-      ],
-      "steps": [
-        {
-          "title": "Đặt kích thước cuộc trò chuyện và trả lời",
-          "body": "Chọn kích thước ngữ cảnh và độ dài trả lời bằng mã thông báo. Bắt đầu một cách khiêm tốn; ngữ cảnh lớn hơn cần nhiều bộ nhớ hơn và có thể khiến quá trình xử lý nhanh chóng chậm hơn."
-        },
-        {
-          "title": "Lựa chọn hành vi tư duy",
-          "body": "Sử dụng Tự động, Suy nghĩ hoặc Trực tiếp như được cung cấp. Tự động làm theo yêu cầu; mô hình/mẫu vẫn phải hỗ trợ hành vi mong muốn."
-        },
-        {
-          "title": "Chỉ mở cài đặt nâng cao khi cần thiết",
-          "body": "Điều chỉnh ngân sách đầu vào, luồng tạo và luồng nhắc nhở. Nhiều sợi hơn không phải lúc nào cũng nhanh hơn và có thể làm tăng nhiệt."
-        },
-        {
-          "title": "Lưu và so sánh",
-          "body": "Lưu, tải/tải lại mô hình theo yêu cầu và thử lời nhắc ngắn tương tự. Sử dụng Đặt lại mặc định nếu những thay đổi của bạn khiến hành vi trở nên tồi tệ hơn."
-        }
-      ],
-      "outcome": "Mô hình này sử dụng các giới hạn đã lưu của bạn cho các lần tải/yêu cầu tiếp theo, trong giới hạn được hỗ trợ của thời gian chạy.",
-      "limits": [
-        "Kiểm soát tư duy không thể bổ sung hoặc loại bỏ một cách đáng tin cậy khả năng suy luận vắng mặt trong mô hình/khuôn mẫu.",
-        "Bối cảnh mô hình được quảng cáo lớn không có nghĩa là điện thoại của bạn có đủ bộ nhớ để sử dụng tất cả."
-      ],
-      "fixes": [
-        {
-          "problem": "Câu trả lời rất ngắn hoặc tải không thành công",
-          "solution": "Kiểm tra ngân sách đầu ra/đầu vào/ngữ cảnh, giảm các giá trị chiếm nhiều bộ nhớ và thử lại một lời nhắc đơn giản. Sử dụng trang hiệu suất để đo lường thay vì đoán mò."
-        }
-      ],
-      "related": [
-        "local-performance",
-        "context-limits",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Điều chỉnh mô hình cục bộ"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelCatalog.kt",
-        "local/LocalChatCodec.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-performance",
-      "category": "local",
-      "title": "CPU, GPU và hiệu suất thực tế",
-      "summary": "Đo thiết bị trước khi chọn cài đặt tăng tốc.",
-      "location": "Cài đặt → Mô hình cục bộ → Hiệu suất; cài đặt mô hình cho sự lựa chọn bộ xử lý.",
-      "before": [
-        "Một mô hình cục bộ tương thích được cài đặt.",
-        "Các tính năng mô hình cục bộ thử nghiệm được bật nếu bạn muốn điều khiển GPU."
-      ],
-      "steps": [
-        {
-          "title": "Đọc bảng điều khiển trực tiếp",
-          "body": "Mở Hiệu suất để kiểm tra thông tin về thiết bị/RAM, bộ xử lý và nhiệt hiện có. Một số thiết bị không hiển thị mọi kết quả đọc."
-        },
-        {
-          "title": "Kích hoạt các biện pháp kiểm soát thử nghiệm một cách có chủ ý",
-          "body": "Sử dụng công tắc mô hình cục bộ thử nghiệm và đọc thông báo của nó. Nếu bộ phận hỗ trợ GPU cần thời gian chạy tùy chọn, hãy sử dụng trình cài đặt do ứng dụng cung cấp và chờ xác minh."
-        },
-        {
-          "title": "Chọn CPU, GPU hoặc Tự động",
-          "body": "Sử dụng điều khiển Bộ xử lý của mô hình. Tự động ưu tiên GPU được hỗ trợ và có thể quay lại CPU khi không khởi động được GPU. Nhãn GPU không phải là bằng chứng về tốc độ tốt hơn."
-        },
-        {
-          "title": "Chạy so sánh",
-          "body": "Sử dụng các công cụ kiểm soát điểm chuẩn cho CPU, GPU hoặc cả hai nếu có. So sánh quá trình xử lý và tạo nhanh chóng, kiểm tra kết quả và áp dụng các cài đặt bạn thực sự muốn."
-        }
-      ],
-      "outcome": "Bạn đã đo kết quả cho kiểu máy/thiết bị đã chọn và lựa chọn bộ xử lý/luồng đã lưu.",
-      "limits": [
-        "Hỗ trợ Vulkan GPU phụ thuộc vào trình điều khiển thiết bị, kiến ​​trúc, bản dựng và tính khả dụng của thời gian chạy. GPU có thể chậm hơn hoặc kém ổn định hơn CPU.",
-        "Điểm chuẩn tạo ra nhiệt và tốn pin. Hiệu suất thay đổi theo kích thước mô hình, bối cảnh, nhiệt độ và các ứng dụng đang chạy khác."
-      ],
-      "fixes": [
-        {
-          "problem": "GPU không khả dụng hoặc bị lỗi",
-          "solution": "Đọc lý do được báo cáo, kiểm tra cài đặt thời gian chạy tùy chọn và chọn CPU. Báo cáo chi tiết về thiết bị/bản dựng nếu bạn có thể tái tạo lỗi GPU."
-        }
-      ],
-      "related": [
-        "local-limits",
-        "local-download",
-        "troubleshooting"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Mở hiệu suất cục bộ"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalPerformanceSection.kt",
-        "ui/settings/LocalBenchmarkScreen.kt",
-        "ui/settings/LocalAccelerationPanel.kt",
-        "ui/settings/LocalGpuSupportCard.kt",
-        "local/LocalAccelerationPolicy.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-vision",
-      "category": "local",
-      "title": "Cung cấp hỗ trợ hình ảnh mô hình địa phương tương thích",
-      "summary": "Sử dụng tệp đồng hành tầm nhìn phù hợp khi được yêu cầu.",
-      "location": "Cài đặt → Mô hình cục bộ → mô hình tùy chỉnh → Hỗ trợ hình ảnh.",
-      "before": [
-        "Một mô hình có khả năng nhìn được hỗ trợ bởi thời gian chạy cục bộ.",
-        "Liên kết tải xuống được hỗ trợ cho tệp máy chiếu thị giác/mmproj .gguf phù hợp cho kiểu máy chính xác đó."
-      ],
-      "steps": [
-        {
-          "title": "Kiểm tra tính tương thích",
-          "body": "Đọc tài liệu gốc của mô hình. Kiểu máy chỉ có văn bản không thể hiểu được hình ảnh chỉ vì có tệp máy chiếu."
-        },
-        {
-          "title": "Hỗ trợ hình ảnh mở",
-          "body": "Sử dụng điều khiển hỗ trợ Hình ảnh của mô hình tùy chỉnh. Dán liên kết tải xuống của máy chiếu phù hợp vào liên kết tệp Vision (.gguf); hộp thoại này tải xuống tệp đồng hành thay vì mở bộ chọn tệp cục bộ."
-        },
-        {
-          "title": "Cài đặt đồng hành",
-          "body": "Chọn Thêm tệp tầm nhìn và đợi quá trình tải xuống và kiểm tra hoàn tất. Máy chiếu bổ sung thêm các yêu cầu về lưu trữ và bộ nhớ."
-        },
-        {
-          "title": "Kiểm tra một hình ảnh đơn giản",
-          "body": "Tải/chọn mô hình, đính kèm một hình ảnh nhỏ rõ ràng và đặt một câu hỏi về nó. Xác nhận rằng ứng dụng/nhà cung cấp báo cáo hỗ trợ hình ảnh."
-        }
-      ],
-      "outcome": "Mô hình tầm nhìn được hỗ trợ có thể nhận đầu vào hình ảnh với các tệp đi kèm được cài đặt.",
-      "limits": [
-        "Máy chiếu phải phù hợp với mẫu cơ sở và thời gian chạy. Các tệp mmproj tùy ý không phải là bộ điều hợp phổ quát.",
-        "Xử lý hình ảnh tốn bộ nhớ và thời gian; không phải tất cả các kiến ​​trúc cục bộ hoặc tác vụ hình ảnh đều được hỗ trợ."
-      ],
-      "fixes": [
-        {
-          "problem": "Hình ảnh bị từ chối hoặc câu trả lời vô nghĩa",
-          "solution": "Kiểm tra sự phù hợp của kiểu máy/máy chiếu và hỗ trợ thời gian chạy, giảm kích thước đầu vào nếu thích hợp hoặc sử dụng một kiểu máy khác có khả năng hình ảnh."
-        }
-      ],
-      "related": [
-        "local-files",
-        "chat-attachments",
-        "local-limits"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Quản lý hỗ trợ hình ảnh"
-        }
-      ],
-      "sources": [
-        "ui/settings/ProjectorDialog.kt",
-        "local/LocalModelManager.kt",
-        "local/LocalModelProvider.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-manage",
-      "category": "local",
-      "title": "Dừng, dỡ bỏ, tiếp tục hoặc xóa mô hình",
-      "summary": "Hiểu hành động nào giải phóng bộ nhớ và hành động nào giải phóng bộ nhớ.",
-      "location": "Cài đặt → Model cục bộ → Model của tôi và Tùy chọn.",
-      "before": [
-        "Đợi hoặc dừng bất kỳ yêu cầu nào sử dụng mô hình trước khi thay đổi nó."
-      ],
-      "steps": [
-        {
-          "title": "Dừng và dỡ bỏ để giải phóng RAM",
-          "body": "Sử dụng điều khiển dừng/dỡ tải của mô hình và đợi cho đến khi nó kết thúc. Các tập tin đã tải xuống vẫn được cài đặt để bạn có thể tải lại chúng sau."
-        },
-        {
-          "title": "Tiếp tục tải xuống bị tạm dừng",
-          "body": "Tìm quá trình chuyển bị tạm dừng và chọn Tiếp tục. Loại bỏ sẽ xóa một phần nội dung khi bạn không muốn tải xuống nữa."
-        },
-        {
-          "title": "Xóa để lưu trữ miễn phí",
-          "body": "Sử dụng Xóa/gỡ cài đặt trên kiểu máy bạn không còn cần nữa và đọc phần xác nhận. Bạn sẽ cần phải nhập/tải xuống lại để sử dụng sau."
-        },
-        {
-          "title": "Xem lại bộ nhớ và các tùy chọn",
-          "body": "Sử dụng các điều khiển lưu trữ mô hình cục bộ cho các tệp bị tạm dừng hoặc phần còn sót lại. Các tùy chọn cũng chứa tùy chọn ngữ cảnh hệ thống/công cụ; cho phép điều đó bổ sung thêm ngữ cảnh và không phải là bằng chứng cho thấy một mô hình nhỏ có thể sử dụng các công cụ một cách đáng tin cậy."
-        }
-      ],
-      "outcome": "Bạn có thể lấy lại RAM, tiếp tục truyền hoặc xóa bộ nhớ mô hình bằng hành động dự định.",
-      "limits": [
-        "Việc dừng tạo và dỡ bỏ bộ nhớ mô hình khác với việc xóa các trọng số đã cài đặt.",
-        "Các tệp nhị phân mô hình cục bộ được loại trừ khỏi các bản sao lưu cài đặt; sao lưu hoặc giữ riêng các tệp nguồn gốc của bạn."
-      ],
-      "fixes": [
-        {
-          "problem": "Điện thoại vẫn cảm thấy bộ nhớ bị hạn chế",
-          "solution": "Đợi tải xuống, đóng các ứng dụng ngốn bộ nhớ khác và xem lại màn hình hiển thị bộ nhớ của thiết bị. Chọn mô hình/bối cảnh nhỏ hơn trong lần tải tiếp theo."
-        }
-      ],
-      "related": [
-        "local-download",
-        "local-limits",
-        "storage-cleanup"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "Quản lý các mô hình đã cài đặt"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "ui/settings/LocalModelManagementUi.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "workspaces",
@@ -5145,8 +4731,7 @@
       ],
       "related": [
         "chat-backup",
-        "key-controls",
-        "local-manage"
+        "key-controls"
       ],
       "actions": [
         {
@@ -5374,7 +4959,6 @@
         }
       ],
       "related": [
-        "local-manage",
         "linux-packages",
         "settings-backup"
       ],
@@ -5432,8 +5016,7 @@
       ],
       "related": [
         "api-billing",
-        "context-limits",
-        "local-performance"
+        "context-limits"
       ],
       "actions": [
         {
@@ -5764,7 +5347,6 @@
         "core/ChatExperience.kt",
         "tools/Tool.kt",
         "agent/AgentEngine.kt",
-        "local/LocalModelProvider.kt",
         "data/env/DeviceAccessPolicy.kt"
       ],
       "keywords": ""

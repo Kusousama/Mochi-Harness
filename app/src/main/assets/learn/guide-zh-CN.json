@@ -16,11 +16,6 @@
       "description": "询问、探索、附加文件并进行您自己的对话。"
     },
     {
-      "id": "local",
-      "title": "本地型号",
-      "description": "在您自己的设备上下载并运行支持的模型。"
-    },
-    {
       "id": "code",
       "title": "代码和项目",
       "description": "处理文件、命令、更改和项目检查。"
@@ -775,7 +770,6 @@
       ],
       "related": [
         "add-provider",
-        "local-download",
         "key-controls"
       ],
       "actions": [
@@ -891,7 +885,6 @@
       ],
       "related": [
         "planning-fallback",
-        "local-limits",
         "usage"
       ],
       "actions": [
@@ -1858,413 +1851,6 @@
       ],
       "keywords": "",
       "example": "将应用程序切换到深色模式并显示发生了什么变化。"
-    },
-    {
-      "id": "local-download",
-      "category": "local",
-      "title": "选择并下载本地模型",
-      "summary": "从您的手机有运行空间的型号开始。",
-      "location": "设置→本地模型→探索。",
-      "before": [
-        "支持的设备架构、足够的可用存储空间以及可用的 RAM。",
-        "首次下载需要访问互联网。"
-      ],
-      "steps": [
-        {
-          "title": "检查您的设备",
-          "body": "打开本地型号设备信息并读取内存/存储估计。较小的量化模型比最大的可用下载更容易尝试。"
-        },
-        {
-          "title": "浏览探索",
-          "body": "使用推荐型号或Hugging Face搜索。选择格式并阅读模型详细信息、许可证、估计资源和兼容性声明。"
-        },
-        {
-          "title": "下载并等待",
-          "body": "如果您打算继续，请开始下载并接受资源通知。在我的模型中跟踪它。暂停的传输可以恢复；丢弃它会删除其部分文件。"
-        },
-        {
-          "title": "加载它以进行对话",
-          "body": "安装后，使用模型的选择/加载操作。等待加载完成，然后在对话中选择本地模型并发送短信。"
-        }
-      ],
-      "outcome": "模型出现在我的模型中，加载后可以本地应答。",
-      "limits": [
-        "安装的文件仍然需要加载到内存中。仅下载大小并不能告诉您所需的 RAM。",
-        "本地推理可以在设置后离线工作，但网络搜索、下载、外部提供商和连接的服务仍然需要自己的连接。"
-      ],
-      "fixes": [
-        {
-          "problem": "模型下载但无法加载",
-          "solution": "关闭占用大量内存的应用程序，降低上下文/回复限制，或选择较小的兼容型号。阅读资源警告而不是重复重试。"
-        }
-      ],
-      "related": [
-        "local-link",
-        "local-files",
-        "local-limits",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "探索本地模型"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelCatalog.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-link",
-      "category": "local",
-      "title": "从 Hugging Face 链接添加模型",
-      "summary": "导入建议中未包含的兼容模型。",
-      "location": "设置→本地模型→探索→添加模型链接。",
-      "before": [
-        "公共支持的模型/存储库链接及其许可证。",
-        "有足够的空间用于下载和任何转换工作文件。"
-      ],
-      "steps": [
-        {
-          "title": "首先选择格式",
-          "body": "选择 GGUF 以获得兼容的量化 GGUF 模型。仅针对导入器可以使用其配置和分词器文件处理的架构选择 Safetensors。"
-        },
-        {
-          "title": "粘贴链接",
-          "body": "打开链接导入操作并粘贴 Hugging Face 模型页面或支持的直接模型文件链接。让应用程序检查可用的文件。"
-        },
-        {
-          "title": "选择所需的变体",
-          "body": "对于 GGUF，选择您想要的实际模型权重和量化。视觉投影仪是一个伴随文件，而不是主要语言模型。读取资源适合指标。"
-        },
-        {
-          "title": "下载并加载",
-          "body": "确认导入/下载，等待验证和任何转换完成，然后在我的模型中找到模型并加载它。"
-        }
-      ],
-      "outcome": "如果支持其格式和体系结构，则会安装自定义模型条目并可供加载。",
-      "limits": [
-        "包含权重的存储库并不能证明应用程序可以运行该架构。门控/私人下载可能需要导入流程不提供的访问权限。",
-        "Safetensors导入可以涉及转换；它并不承诺对每种模型格式进行本机执行。"
-      ],
-      "fixes": [
-        {
-          "problem": "未找到支持的文件",
-          "solution": "检查链接和格式，选择正确的存储库/文件，或使用受支持的 GGUF 变体。"
-        }
-      ],
-      "related": [
-        "local-files",
-        "local-vision",
-        "local-limits"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "添加模型链接"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/CustomModelResolver.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": "模块本地模块权重huggingface模型链接导入"
-    },
-    {
-      "id": "local-files",
-      "category": "local",
-      "title": "从您的文件导入 GGUF 或 Safetensors",
-      "summary": "使用您已经下载的模型文件。",
-      "location": "设置→本地模型→探索→从文件导入。",
-      "before": [
-        "对于 GGUF，完整的主 .gguf 文件。",
-        "对于 Safetensors，模型文件夹包含所有必需的权重、配置和分词器文件。"
-      ],
-      "steps": [
-        {
-          "title": "选择正确的导入操作",
-          "body": "在浏览中选择 GGUF 或 Safetensors 并使用其文件/文件夹导入控件。 Android 打开系统选择器。"
-        },
-        {
-          "title": "授予预期的文件访问权限",
-          "body": "对于 GGUF，选择模型权重文件。对于 Safetensors，选择整个模型文件夹，以便可以检查配置、标记器和每个所需的分片。"
-        },
-        {
-          "title": "等待复印和检查",
-          "body": "该应用程序将所需的内容复制到模型存储中并检查资源。 Safetensors 可能需要转换才能安装。为这项工作保留足够的可用空间。"
-        },
-        {
-          "title": "打开我的模型",
-          "body": "找到导入的条目，查看其设置/详细信息，然后加载它。将原始许可证信息与源文件一起保存。"
-        }
-      ],
-      "outcome": "支持的导入显示为自定义本地模型并且可以加载。",
-      "limits": [
-        "仅选择一个 Safetensors 碎片而不选择模型文件夹的其余部分是不够的。",
-        "ONNX、任意 ZIP 软件包、LoRA 适配器、APK 模块和不相关文件不能与支持的主型号互换。"
-      ],
-      "fixes": [
-        {
-          "problem": "导入报告丢失文件或不受支持的架构",
-          "solution": "提供完整的原始模型文件夹，或选择支持的 GGUF 模型。重命名文件扩展名不会转换模型。"
-        }
-      ],
-      "related": [
-        "local-link",
-        "local-vision",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "导入本地模型文件"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelDocuments.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": "本地模块模块导入safetensors gguf离线文件"
-    },
-    {
-      "id": "local-limits",
-      "category": "local",
-      "title": "调整本地背景、回复和思维",
-      "summary": "平衡有用的背景与记忆、时间和热量。",
-      "location": "设置→本地模型→我的模型→模型设置。",
-      "before": [
-        "安装了兼容的型号。"
-      ],
-      "steps": [
-        {
-          "title": "设置对话和回复大小",
-          "body": "选择上下文大小和回复长度（以标记为单位）。谦虚地开始；较大的上下文需要更多的内存，并且会使即时处理速度变慢。"
-        },
-        {
-          "title": "选择思维行为",
-          "body": "根据提供的情况使用“自动”、“思考”或“直接”。自动跟随请求；模型/模板必须仍然支持所需的行为。"
-        },
-        {
-          "title": "仅根据需要打开高级设置",
-          "body": "调整输入预算、生成线程和提示线程。更多线程并不总是更快并且会增加热量。"
-        },
-        {
-          "title": "保存并比较",
-          "body": "根据需要保存、加载/重新加载模型，然后尝试相同的简短提示。如果您的更改使行为变得更糟，请使用重置默认值。"
-        }
-      ],
-      "outcome": "该模型在运行时支持的范围内使用您保存的后续加载/请求限制。",
-      "limits": [
-        "思维控制无法可靠地添加或删除模型/模板中缺少的推理能力。",
-        "广告中的模型上下文较大并不意味着您的手机有足够的内存来使用全部内存。"
-      ],
-      "fixes": [
-        {
-          "problem": "回复太短或加载失败",
-          "solution": "检查输出/输入/上下文预算，减少占用大量内存的值，然后重试简单的提示。使用性能页面来衡量而不是猜测。"
-        }
-      ],
-      "related": [
-        "local-performance",
-        "context-limits",
-        "local-manage"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "调整本地模型"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "local/LocalModelCatalog.kt",
-        "local/LocalChatCodec.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-performance",
-      "category": "local",
-      "title": "CPU、GPU以及真实性能",
-      "summary": "在选择加速度设置之前测量设备。",
-      "location": "设置→本地型号→性能；处理器选择的型号设置。",
-      "before": [
-        "已安装的兼容本地模型。",
-        "如果您需要 GPU 控件，则启用实验性本地模型功能。"
-      ],
-      "steps": [
-        {
-          "title": "阅读实时仪表板",
-          "body": "打开性能以检查可用的设备/RAM、处理器和散热信息。有些设备不会公开每个读数。"
-        },
-        {
-          "title": "有意启用实验控制",
-          "body": "使用实验性本地模型交换机并阅读其通知。如果GPU支持需要可选的运行时，请使用应用程序提供的安装程序并等待验证。"
-        },
-        {
-          "title": "选择 CPU、GPU 或自动",
-          "body": "使用模型的处理器控件。 Auto 更喜欢受支持的 GPU，并且当 GPU 启动不可用时可以回退到 CPU。 GPU 标签并不能证明速度更快。"
-        },
-        {
-          "title": "进行比较",
-          "body": "使用 CPU、GPU 或两者的基准控制（如果可用）。比较提示处理和生成，检查结果，并应用您实际想要的设置。"
-        }
-      ],
-      "outcome": "您已测量所选型号/设备和保存的处理器/线程选择的结果。",
-      "limits": [
-        "Vulkan GPU 支持取决于设备驱动程序、架构、构建和运行时可用性。 GPU 可能比 CPU 慢或不稳定。",
-        "基准测试会产生热量并使用电池。性能随模型大小、环境、温度和其他正在运行的应用程序而变化。"
-      ],
-      "fixes": [
-        {
-          "problem": "GPU不可用或失败",
-          "solution": "阅读报告的原因，检查可选运行时安装，并选择 CPU。如果您可以重现 GPU 故障，请报告设备/版本详细信息。"
-        }
-      ],
-      "related": [
-        "local-limits",
-        "local-download",
-        "troubleshooting"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "打开本地表演"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalPerformanceSection.kt",
-        "ui/settings/LocalBenchmarkScreen.kt",
-        "ui/settings/LocalAccelerationPanel.kt",
-        "ui/settings/LocalGpuSupportCard.kt",
-        "local/LocalAccelerationPolicy.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-vision",
-      "category": "local",
-      "title": "给予兼容本地模型图片支持",
-      "summary": "需要时使用匹配的视觉配套文件。",
-      "location": "设置→本地模型→自定义模型→图像支持。",
-      "before": [
-        "本地运行时支持的具有视觉能力的模型。",
-        "该确切型号的匹配视觉投影仪/mmproj .gguf 文件的受支持下载链接。"
-      ],
-      "steps": [
-        {
-          "title": "检查兼容性",
-          "body": "阅读模型的原始文档。纯文本模型无法仅仅因为存在投影仪文件就理解图像。"
-        },
-        {
-          "title": "打开图像支持",
-          "body": "使用自定义模型的图像支持控件。将匹配投影机的下载链接粘贴到 Vision 文件链接 (.gguf) 中；此对话框会下载配套文件，而不是打开本地文件选择器。"
-        },
-        {
-          "title": "安装伴侣",
-          "body": "选择添加视觉文件并等待下载和检查完成。投影仪增加了存储和内存要求。"
-        },
-        {
-          "title": "测试一个简单的图像",
-          "body": "加载/选择模型，附上一张清晰的小图像，并询问一个有关它的问题。确认应用程序/提供商报告图像支持。"
-        }
-      ],
-      "outcome": "支持的视觉模型可以接收图像输入及其安装的配套文件。",
-      "limits": [
-        "投影仪必须与其基本型号和运行时间相匹配。任意 mmproj 文件不是通用适配器。",
-        "图像处理消耗内存和时间；并非所有本地架构或图像任务都受支持。"
-      ],
-      "fixes": [
-        {
-          "problem": "图片被拒绝或者回复是废话",
-          "solution": "检查模型/投影仪匹配和运行时支持，在适当的情况下减小输入大小，或使用其他支持图像的模型。"
-        }
-      ],
-      "related": [
-        "local-files",
-        "chat-attachments",
-        "local-limits"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "管理图像支持"
-        }
-      ],
-      "sources": [
-        "ui/settings/ProjectorDialog.kt",
-        "local/LocalModelManager.kt",
-        "local/LocalModelProvider.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "local-manage",
-      "category": "local",
-      "title": "停止、卸载、恢复或删除模型",
-      "summary": "了解哪个操作释放内存，哪个操作释放存储。",
-      "location": "设置 → 本地模型 → 我的模型和选项。",
-      "before": [
-        "在更改模型之前等待或停止任何使用该模型的请求。"
-      ],
-      "steps": [
-        {
-          "title": "停车卸货释放RAM",
-          "body": "使用模型的停止/卸载控件并等待其完成。下载的文件仍保持安装状态，以便您稍后可以再次加载。"
-        },
-        {
-          "title": "恢复暂停的下载",
-          "body": "找到暂停的传输并选择恢复。当您不再需要下载时，“放弃”会删除部分内容。"
-        },
-        {
-          "title": "删除至可用存储空间",
-          "body": "对不再需要的型号使用“删除/卸载”并阅读确认信息。您需要再次导入/下载才能稍后使用。"
-        },
-        {
-          "title": "查看存储和选项",
-          "body": "对暂停的文件或剩余文件使用本地模型存储控件。选项还包含系统/工具上下文首选项；启用它会增加上下文，并不能证明小模型可以可靠地使用工具。"
-        }
-      ],
-      "outcome": "您可以使用预期操作回收 RAM、恢复传输或删除模型存储。",
-      "limits": [
-        "停止生成和卸载模型内存与删除已安装的权重不同。",
-        "本地模型二进制文件不包含在设置备份中；单独备份或保留原始源文件。"
-      ],
-      "fixes": [
-        {
-          "problem": "手机仍然感觉内存受限",
-          "solution": "等待卸载，关闭其他占用大量内存的应用程序，然后查看设备内存显示。在下一次加载时选择较小的模型/上下文。"
-        }
-      ],
-      "related": [
-        "local-download",
-        "local-limits",
-        "storage-cleanup"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "LOCAL_MODELS",
-          "label": "管理已安装的模型"
-        }
-      ],
-      "sources": [
-        "ui/settings/LocalModelsSection.kt",
-        "ui/settings/LocalModelManagementUi.kt",
-        "local/LocalModelManager.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "workspaces",
@@ -5145,8 +4731,7 @@
       ],
       "related": [
         "chat-backup",
-        "key-controls",
-        "local-manage"
+        "key-controls"
       ],
       "actions": [
         {
@@ -5374,7 +4959,6 @@
         }
       ],
       "related": [
-        "local-manage",
         "linux-packages",
         "settings-backup"
       ],
@@ -5432,8 +5016,7 @@
       ],
       "related": [
         "api-billing",
-        "context-limits",
-        "local-performance"
+        "context-limits"
       ],
       "actions": [
         {
@@ -5764,7 +5347,6 @@
         "core/ChatExperience.kt",
         "tools/Tool.kt",
         "agent/AgentEngine.kt",
-        "local/LocalModelProvider.kt",
         "data/env/DeviceAccessPolicy.kt"
       ],
       "keywords": ""

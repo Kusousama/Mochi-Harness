@@ -56,7 +56,6 @@ class LearnCatalogTest {
     @Test fun beginnerSearchFindsActionsAndDetailsRatherThanOnlyTitles() {
         assertTrue(catalog.search("  BUY   subscription  ").any { it.id == "api-billing" })
         assertTrue(catalog.search("mocking module").any { it.id == "chat-visuals" })
-        assertTrue(catalog.search("matching projector").any { it.id == "local-vision" })
         assertTrue(catalog.search("notification code").any { it.id == "wireless-adb" })
         assertEquals(listOf("github-import"), catalog.search("", category = "github", saved = setOf("github-import", "voice")).map { it.id })
         assertTrue(catalog.search("", saved = emptySet()).isEmpty())
