@@ -3380,9 +3380,9 @@
       ],
       "sources": [
         "ui/settings/SettingsScreen.kt",
-        "tools/CodeGraphTools.kt",
+        "tools/GraphifyTools.kt",
         "repomap/RepoMapGenerator.kt",
-        "data/env/CodeGraphManager.kt"
+        "data/env/GraphifyManager.kt"
       ],
       "keywords": ""
     },
