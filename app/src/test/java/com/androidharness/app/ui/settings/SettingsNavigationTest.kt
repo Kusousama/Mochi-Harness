@@ -72,7 +72,7 @@ class SettingsNavigationTest {
             R.string.settings_group_data_sync, R.string.settings_group_help_about), displayGroups.keys.toList())
         assertEquals(listOf(SettingsPage.ASSISTANT), displayGroups.getValue(R.string.assistant_settings_group).map { it.page })
         assertEquals(SettingsPage.ASSISTANT, settingsDeepLink("assistant"))
-        assertEquals(listOf(SettingsPage.MODELS, SettingsPage.CONNECTED_ACCOUNTS, SettingsPage.LOCAL_MODELS, SettingsPage.NINE_ROUTER),
+        assertEquals(listOf(SettingsPage.MODELS, SettingsPage.CONNECTED_ACCOUNTS, SettingsPage.NINE_ROUTER),
             displayGroups.getValue(R.string.settings_group_ai_models).map { it.page })
         assertEquals(listOf(SettingsPage.CHAT_OPTIONS, SettingsPage.CODING, SettingsPage.MEMORY, SettingsPage.VOICE, SettingsPage.LIVE_MODE),
             displayGroups.getValue(R.string.settings_group_your_assistant).map { it.page })

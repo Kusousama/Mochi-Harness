@@ -18,8 +18,7 @@ import com.androidharness.app.ui.common.OutlinedButton
 import com.androidharness.app.ui.common.TextButton
 
 internal fun deletableProvider(provider: ProviderConfig) = provider.id != com.androidharness.app.llm.HarnessProvider.ID &&
-    !com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(provider.id) &&
-    !com.androidharness.app.local.LocalModelCatalog.isLocal(provider.id)
+    !com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(provider.id)
 
 @Stable
 internal class ProviderSelectionState(selecting: Boolean = false, ids: Set<String> = emptySet()) {

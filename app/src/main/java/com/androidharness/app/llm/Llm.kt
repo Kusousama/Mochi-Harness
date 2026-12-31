@@ -226,14 +226,13 @@ object ProviderFactory {
         .readTimeout(0, TimeUnit.MILLISECONDS) // SSE streams are long-lived
         .build()
 
-    @Volatile var localProvider: LlmProvider? = null
     @Volatile var chatGptProvider: LlmProvider? = null
 
     fun create(config: ProviderConfig): LlmProvider = when {
         com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(config.id) ->
             checkNotNull(chatGptProvider) { "ChatGPT connection is not initialized." }
-        com.androidharness.app.local.LocalModelCatalog.isLocal(config.id) || config.baseUrl.startsWith("local://") ->
-            checkNotNull(localProvider) { "Local inference is not initialized." }
+        config.baseUrl.startsWith("local://") ->
+            error("On-device local inference was removed from this build. Choose a hosted provider, or point a custom OpenAI-compatible connection at a local server.")
         config.id == HarnessProvider.ID -> HarnessProvider.create()
         else -> RotatingKeyProvider.wrap(config, create(config.type))
     }

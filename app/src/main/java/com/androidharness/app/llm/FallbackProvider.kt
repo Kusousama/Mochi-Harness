@@ -114,7 +114,7 @@ class FallbackProvider(
                 emit(StreamEvent.Failure("Fallback routing changed. Review Fallbacks before continuing.", retryable = false))
                 return@flow
             }
-            val timeout = if (com.androidharness.app.local.LocalModelCatalog.isLocal(current.id)) 600_000 else currentStallTimeoutMs?.invoke() ?: stallTimeoutMs
+            val timeout = currentStallTimeoutMs?.invoke() ?: stallTimeoutMs
             // What this attempt actually asks the model to reason with, so the
             // stall guard's first-output window matches the work requested.
             val attemptThinking = ThinkingSpecs.resolvedForModel(current.model, options.thinking,

@@ -388,15 +388,14 @@ class AgentEngine(
         // Rebuilt when Full access toggles, because the path rules the model
         // is told about change with it.
         var replySettings = cavemanSettings()
-        val localChat = com.androidharness.app.local.LocalModelCatalog.isLocal(config.id)
         // RunManager already folded in a self-hosted server's real context; never raise past it.
         // Lowered mid-run when the server rejects a request as too long and names its real window.
         // One holder for the limit and the recovery state: a new local here would be saved at
         // every suspension point of this method, which is already near the JVM size limit.
         val budget = ContextBudget(ChatContextPolicy.runLimit(conversation.isChat, maxContextTokens,
             options.modelCatalogs[config.id]?.firstOrNull { it.id == config.model }?.contextTokens,
-            replySettings.learnedContextLimits[TextFileWrites.modelKey(config.id, config.model)], localChat))
-        val agentContextEnabled = !localChat || replySettings.localModelAgentContext
+            replySettings.learnedContextLimits[TextFileWrites.modelKey(config.id, config.model)], local = false))
+        val agentContextEnabled = true
         var suppliedMemories = emptyList<com.androidharness.app.core.SuppliedMemory>()
         var memoryQuery = recentMemoryQuery(history)
         // Memory gets a share of this model's window; it shrinks with the window when a server rejects a request as too long.
@@ -435,14 +434,14 @@ class AgentEngine(
         // The provider's catalog knows best in both modes; the name heuristic only fills in when it is silent.
         val imageCapable = options.modelCatalogs[config.id]?.firstOrNull { it.id == config.model }?.imageInput
             ?: com.androidharness.app.llm.visionCapable(config.model)
-        val chatHistory = if (agentContextEnabled) history else com.androidharness.app.local.LocalChatCodec.plainChatMessages(history)
+        val chatHistory = history
         // Resolve first; delivery status is reconciled with the actual request bytes below.
         val resolvedHistory = chatHistory.map { it.withImagesResolved() }
             .let { if (conversation.isChat) it else ImageWorkspaceNotes.annotate(it, modelSeesImages = imageCapable) }
         val working = (if (conversation.isChat && imageCapable)
             ChatImageContext.attach(resolvedHistory, resolve = imageStore::resolve, load = imageStore::remoteImage) else resolvedHistory).toMutableList()
         // If active model is known to be text-only, strip image data upfront
-        if (!localChat && !imageCapable) {
+        if (!imageCapable) {
             val sanitized = ContextHygiene.stripImages(working, textFor = imageTextFor(working))
             working.clear()
             working.addAll(sanitized)
@@ -477,7 +476,7 @@ class AgentEngine(
                 // workspace copy, and fall back to on-device OCR text for a text-only model.
                 val resolved = Steering.forModel(message).withImagesResolved()
                     .let { if (conversation.isChat) it else ImageWorkspaceNotes.annotate(listOf(it), modelSeesImages = imageCapable).single() }
-                working += if (!localChat && !imageCapable && resolved.imageData.isNotEmpty())
+                working += if (!imageCapable && resolved.imageData.isNotEmpty())
                     ContextHygiene.stripImages(listOf(resolved), textFor = imageTextFor(listOf(resolved))).single()
                 else resolved
                 emit(AgentEvent.UserMessageInjected(message))
@@ -558,7 +557,7 @@ class AgentEngine(
             val compactThreshold = budget.recovery.scaled(if (conversation.isChat) ChatContextPolicy.compactAt(budget.limit, requestOptions.maxOutputTokens)
                 else AutoCompaction.threshold(autoCompactSetting, budget.limit, requestOptions.maxOutputTokens))
             val needsCompaction = budget.recovery.forceCompaction || estimate.total >= compactThreshold
-            if ((!localChat || agentContextEnabled) && needsCompaction && (conversation.isChat || working.size > 1)) {
+            if (needsCompaction && (conversation.isChat || working.size > 1)) {
                 // A setting the window cannot honor would otherwise look like compaction firing at random.
                 if (!budget.recovery.forceCompaction) AutoCompaction.loweredNotice(autoCompactSetting, compactThreshold, budget.limit)
                     ?.let { emit(AgentEvent.Notice(it)) }
@@ -739,7 +738,7 @@ class AgentEngine(
             // models), so the outer guard waits a little longer than either.
             val userStall = StreamRetrier.stallTimeoutMs(replySettings.streamStallTimeoutSeconds)
             val stallWindow: Long = if (managedFallback) maxOf(userStall, 600_000) + 10_000
-                else if (localChat) maxOf(userStall, 600_000) else userStall
+                else userStall
             val firstOutputWindow = StreamRetrier.firstOutputWindow(stallWindow, requestOptions, config)
 
             // One request with its retries; the image fallback below sends it again.
@@ -777,11 +776,11 @@ class AgentEngine(
                 onTerminalFailure = { recoverableFailure = it; usageLimit = null },
                 onLimit = { usageLimit = it },
             )
-            var failure = requestRound(allowRetries = !localChat && !managedFallback)
+            var failure = requestRound(allowRetries = !managedFallback)
 
             // Dynamic vision degradation fallback: if provider rejected image input,
             // strip images from working history and retry without failing the turn.
-            if (!localChat && !responseStarted && failure != null && isVisionError(failure) && working.any { it.imageData.isNotEmpty() }) {
+            if (!responseStarted && failure != null && isVisionError(failure) && working.any { it.imageData.isNotEmpty() }) {
                 val stripped = ContextHygiene.stripImages(working, textFor = imageTextFor(working))
                 working.clear()
                 working.addAll(stripped)
@@ -797,7 +796,7 @@ class AgentEngine(
             // The server says the request is longer than this model accepts there. Learn the
             // window it names, compact, and send again instead of pausing on a request that
             // would only fail the same way when resumed.
-            if (!responseStarted && (!localChat || agentContextEnabled) && working.size > 1) {
+            if (!responseStarted && working.size > 1) {
                 // compact() announces it and saves the learned window, so this path adds no suspension.
                 if (budget.recover(failure, estimate.total, bufferKey)) continue
             }
@@ -1036,9 +1035,9 @@ class AgentEngine(
         val imageInventory = if (conversation.isChat && visionAvailable)
             com.androidharness.app.tools.ChatImageInventory.promptSources(turnImages.sources(), imageStore::metadata) else ""
         var requestSystemPrompt = if (!agentContextEnabled) "" else if (conversation.isChat) basePrompt + environment + imageInventory else com.androidharness.app.caveman.CavemanPolicy.apply(
-            basePrompt + environment + TodoPrompt.format(
+            basePrompt + environment + TodoPrompt.formatStable(
                 todoStore?.takeIf { !conversation.isChat && it.owner.value == sessionId }?.todos?.value.orEmpty(),
-                roundsWithoutTodoUpdate,
+                needsNudge = roundsWithoutTodoUpdate >= 3,
             ).let { if (it.isBlank()) "" else "\n\n$it" },
             installed = settings.cavemanInstalled,
             intensity = settings.cavemanIntensity,
@@ -1269,7 +1268,6 @@ class AgentEngine(
         withContext(context.runContext ?: kotlin.coroutines.EmptyCoroutineContext) {
             var config = context.config
             val provider = providerFactory(config)
-            val local = com.androidharness.app.local.LocalModelCatalog.isLocal(config.id)
             val imageInput = context.options.modelCatalogs[config.id]?.firstOrNull { it.id == config.model }?.imageInput
                 ?: com.androidharness.app.llm.visionCapable(config.model)
             val working = initial.toMutableList()
@@ -1336,10 +1334,10 @@ class AgentEngine(
                     },
                     retryReason = { it.take(200) },
                     emitEvent = { send(SideEvent.Retrying(it.attempt, it.reason)) },
-                    stallTimeoutMs = if (local) 600_000 else stallSettingMs(),
+                    stallTimeoutMs = stallSettingMs(),
                     firstOutputTimeoutMs = StreamRetrier.firstOutputWindow(
-                        if (local) 600_000 else stallSettingMs(), context.options, config),
-                    allowRetries = !local,
+                        stallSettingMs(), context.options, config),
+                    allowRetries = true,
                     retryStalls = !StreamRetrier.selfHosted(config),
                     onTerminalFailure = { recoverable = it },
                     onLimit = { usageLimit = it },
@@ -2290,7 +2288,7 @@ class AgentEngine(
             } else {
                 "You are a read-only research subagent inside a coding harness. " +
                     "Explore the workspace with the tools you have (read_file, list_dir, " +
-                    "search_files, grep, file_info, web_fetch/search, and CodeGraph when available) to answer the task. " +
+                    "search_files, grep, file_info, web_fetch/search, and Graphify when available) to answer the task. " +
                     "You must not modify anything, because ${access.why}. " +
                     "If the task needs a change, say exactly what to change in your final answer. "
             }) +
@@ -2333,9 +2331,9 @@ class AgentEngine(
             var previewAt = 0L
             suspend fun preview() {
                 val now = android.os.SystemClock.elapsedRealtime()
-                if (now - previewAt >= 160 && text.isNotEmpty()) {
+                if (now - previewAt >= 280 && text.isNotEmpty()) {
                     previewAt = now
-                    emitEvent(AgentEvent.SubagentPreview(parentCallId, text.takeLast(360).toString()))
+                    emitEvent(AgentEvent.SubagentPreview(parentCallId, SubagentPreviewSanitizer.clean(text.toString(), 240)))
                 }
             }
             val allowedTools = subagentTools(registry.filter { runConfig?.denies(it) != true && (runConfig == null || com.androidharness.app.config.ConfigToolPolicy.permission(runConfig.config, it, permissionMode) != "deny") }, ctx, access)
@@ -2693,6 +2691,7 @@ class AgentEngine(
         onUsed: (List<com.androidharness.app.data.db.MemoryEntity>) -> Unit = {},
     ): String {
         val sb = StringBuilder(com.androidharness.app.core.ChatExperience.systemPrompt())
+        sb.append("\n\n").append(com.androidharness.app.core.ChatExperience.localDateContext())
         sb.append("\n\n# Research depth\n")
             .append(com.androidharness.app.core.ChatExperience.researchDepthPrompt(searchDepth))
         val effectiveImageFrequency = com.androidharness.app.core.ChatExperience

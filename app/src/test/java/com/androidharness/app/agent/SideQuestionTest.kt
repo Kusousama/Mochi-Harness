@@ -158,7 +158,7 @@ class SideQuestionTest {
         assertTrue(SideQuestion.allows(tool("web_search", true)))
         assertFalse(SideQuestion.allows(tool("write_file", false)))
         assertFalse(SideQuestion.allows(tool("shell", false)))
-        for (name in listOf("ask_user", "create_artifact", "http_request", "github_api", "browser_read", "mcp__x__read", "codegraph_sync"))
+        for (name in listOf("ask_user", "create_artifact", "http_request", "github_api", "browser_read", "mcp__x__read", "graphify_sync"))
             assertFalse(name, SideQuestion.allows(tool(name, true)))
     }
 

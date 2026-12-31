@@ -338,7 +338,7 @@ fun ModelPickerSheet(
                         DropdownMenu(expanded = more, onDismissRequest = { more = false }) {
                             DropdownMenuItem(text = { Text(if (showAll) uiContext.getString(R.string.ui_use_customized_list) else uiContext.getString(R.string.ui_show_all_213)) }, onClick = { showAll = !showAll; more = false })
                             DropdownMenuItem(text = { Text(uiContext.getString(R.string.settings_provider_manage_models)) }, onClick = { more = false; managing = true })
-                            if (listedProvider != null && !ChatGptProtocol.isProvider(listedId) && !com.androidharness.app.local.LocalModelCatalog.isLocal(listedProvider.id))
+                            if (listedProvider != null && !ChatGptProtocol.isProvider(listedId))
                                 DropdownMenuItem(text = { Text(uiContext.getString(R.string.ui_custom_model)) }, onClick = { more = false; showAddCustom = true })
                             if (collection == "Recent") DropdownMenuItem(text = { Text(uiContext.getString(R.string.ui_clear_recent)) }, onClick = {
                                 if (listedId != null) shortcuts.clearRecent(listedId!!) else providers.forEach { shortcuts.clearRecent(it.id) }; more = false

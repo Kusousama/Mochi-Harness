@@ -91,6 +91,18 @@ class SubagentRuns(
 
     private fun key(sessionId: String, id: String) = "$sessionId:$id"
 
+    private val dirty = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    init {
+        scope.launch {
+            @OptIn(kotlinx.coroutines.FlowPreview::class)
+            dirty.debounce(750).collect {
+                withContext(Dispatchers.IO) { mutex.withLock { runCatching { save() } } }
+            }
+        }
+    }
+
+    private fun scheduleSave() { dirty.tryEmit(Unit) }
+
     private fun save(snapshot: List<SubagentRun> = values.value) {
         file.parentFile?.mkdirs()
         val next = File(file.path + ".next")
@@ -105,7 +117,7 @@ class SubagentRuns(
         ready.await()
         withContext(Dispatchers.IO) { mutex.withLock {
             val next = values.value.map { if (it.sessionId == sessionId && it.id == id) transform(it) else it }
-            if (durable) save(next)
+            if (durable) save(next) else scheduleSave()
             values.value = next
         } }
     }
@@ -125,14 +137,14 @@ class SubagentRuns(
 
     suspend fun record(sessionId: String, id: String, event: AgentEvent) {
         when (event) {
-            is AgentEvent.SubagentStep -> change(sessionId, id) {
-                it.copy(steps = (it.steps + SecretRedactor.redact(event.line).take(240)).takeLast(6))
+            is AgentEvent.SubagentStep -> change(sessionId, id, durable = false) {
+                it.copy(steps = (it.steps + SecretRedactor.redact(event.line).take(240)).takeLast(12))
             }
             is AgentEvent.SubagentPreview -> change(sessionId, id, durable = false) {
-                it.copy(preview = SecretRedactor.redact(event.text).takeLast(360))
+                it.copy(preview = SubagentPreviewSanitizer.clean(SecretRedactor.redact(event.text), 240))
             }
-            is AgentEvent.SubagentMessageCommitted -> if (event.message.text.isNotBlank()) change(sessionId, id) {
-                it.copy(preview = SecretRedactor.redact(event.message.text).takeLast(360))
+            is AgentEvent.SubagentMessageCommitted -> if (event.message.text.isNotBlank()) change(sessionId, id, durable = true) {
+                it.copy(preview = SubagentPreviewSanitizer.clean(SecretRedactor.redact(event.message.text), 240))
             }
             is AgentEvent.Usage -> change(sessionId, id) { it.copy(model = event.model) }
             is AgentEvent.ProviderUsed -> change(sessionId, id) { it.copy(providerId = event.providerId) }

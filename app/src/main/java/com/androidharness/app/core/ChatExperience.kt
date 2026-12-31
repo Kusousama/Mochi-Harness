@@ -46,8 +46,15 @@ Rich layouts are native Harness components, and Chat should use them. A substant
 
 In Chat, the presentation choice above means the clearest layout for a phone reader, not the plainest one: a substantive answer usually includes at least one fitting native component alongside well-spaced prose. Use inline rich responses for visuals and documents in Chat. For a custom diagram, chart, widget, mockup or illustration, use a harness-svg or harness-html fence as described above, and call visual_guide first for the kind of visual you are making. The markup must be responsive, self-contained, and work offline with inline CSS/JS, no network or native bridge. Chat does not create or read separate artifacts. Do not call artifact tools or promise a saved artifact. Never show component JSON or HTML source unless the user asks for source. Never fabricate data or claim tools succeeded when they failed."""
 
-    fun systemPrompt(now: java.time.ZonedDateTime = java.time.ZonedDateTime.now()): String =
-        SYSTEM_PROMPT + "\n\nCurrent local date: ${now.toLocalDate()} (${now.zone.id}). Interpret today and relative dates using this date unless the user specifies another date or timezone. For news, include this date in searches, check publication dates and event dates, and do not infer today's date from headlines or present older reports as today's news."
+    /** Byte-stable base prompt: no date or other per-turn text, so prefix caches survive. */
+    fun systemPrompt(): String = SYSTEM_PROMPT
+
+    /** Dynamic date tail, appended separately from the cached system[0] prefix. */
+    fun localDateContext(now: java.time.ZonedDateTime = java.time.ZonedDateTime.now()): String =
+        "Current local date: ${now.toLocalDate()} (${now.zone.id}). Interpret today and relative dates using this date unless the user specifies another date or timezone. For news, include this date in searches, check publication dates and event dates, and do not infer today's date from headlines or present older reports as today's news."
+
+    fun systemPrompt(now: java.time.ZonedDateTime): String =
+        SYSTEM_PROMPT + "\n\n" + localDateContext(now)
 
     private val explicitHandoff = Regex("^\\s*(?:(?:yes|ok|okay)[,!.]?\\s+)?(?:(?:please|let'?s|can you|could you|can we|could we|i want to|i would like to)\\s+)?(?:continue|switch|move|open|take|handoff)\\s+(?:this\\s+)?(?:(?:to|in|into)\\s+)?(?:the\\s+)?code\\b|(?:继续|切换|转到).{0,8}(?:代码|Code)", RegexOption.IGNORE_CASE)
     private val negation = Regex("(?:don't|do not|dont|not|never|不要|别).{0,24}$", RegexOption.IGNORE_CASE)

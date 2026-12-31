@@ -556,8 +556,7 @@ class RunManager(
         // A gateway can serve a model with less than its own window; its rejection told us how much.
         val learnedContext = reasoningPrefs.learnedContextLimits[TextFileWrites.modelKey(runConfig.id, runConfig.model)]
         val contextLimit = if (conversation.isChat) ChatContextPolicy.limit(maxContextTokens,
-            serverContext ?: ChatContextPolicy.modelLimit(catalogContext, learnedContext),
-            com.androidharness.app.local.LocalModelCatalog.isLocal(runConfig.id))
+            serverContext ?: ChatContextPolicy.modelLimit(catalogContext, learnedContext), local = false)
             else ChatContextPolicy.codeLimit(maxContextTokens, serverContext, catalogContext, learnedContext)
         val assignedWorkspace = workspace.forSession(sid)
         require(workspaceOverride == null || workspaceOverride.displayPath == assignedWorkspace.displayPath) {
@@ -1755,9 +1754,6 @@ class RunManager(
      */
     fun askAside(context: SideContext, question: String, history: List<SideTurn> = emptyList()): kotlinx.coroutines.flow.Flow<SideEvent> {
         val sid = context.sessionId
-        check(!(com.androidharness.app.local.LocalModelCatalog.isLocal(context.config.id) && isRunning(sid))) {
-            this.context.getString(com.androidharness.app.R.string.btw_error_local_busy)
-        }
         val turnId = SIDE_TURN_PREFIX + UUID.randomUUID()
         val fallback = com.androidharness.app.llm.FallbackRun(context.config) {
             val chat = controls.flow(sid).value
@@ -1852,9 +1848,6 @@ class RunManager(
         intercept: suspend (ToolCallData) -> com.androidharness.app.tools.ToolResult?,
     ): kotlinx.coroutines.flow.Flow<SideEvent> {
         val sid = context.sessionId
-        check(!(com.androidharness.app.local.LocalModelCatalog.isLocal(context.config.id) && isRunning(sid))) {
-            this.context.getString(com.androidharness.app.R.string.btw_error_local_busy)
-        }
         val turnId = LiveMode.TURN_PREFIX + UUID.randomUUID()
         return engine.streamAside(context, messages,
             refusal = { name -> "$name is not available in Live Mode. Answer from what you already know." },

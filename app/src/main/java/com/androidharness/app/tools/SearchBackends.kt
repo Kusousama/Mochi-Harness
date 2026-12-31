@@ -105,6 +105,10 @@ internal fun searchBackendFor(config: SearchApiConfig?): SearchBackend? =
     when (config?.provider?.trim()?.lowercase()) {
         null, SearchProviders.KEYLESS -> null
         "marginalia" -> MarginaliaApiBackend(config.keys)
+        "searxng" -> SearxngSearchBackend(
+            config.apiKey.trim().takeIf { it.startsWith("http://") || it.startsWith("https://") }
+                ?: SearxngSearchBackend.DEFAULT_BASE_URL,
+        )
         else -> config.keys.takeIf { it.isNotEmpty() }?.let { keys ->
             when (config.provider.trim().lowercase()) {
                 "brave" -> BraveApiBackend(keys)

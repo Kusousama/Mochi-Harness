@@ -29,7 +29,6 @@ private val Context.providerStore by preferencesDataStore(name = "providers")
 class ProviderRepository(
     private val context: Context,
     private val keys: KeyStoreManager,
-    private val localModels: com.androidharness.app.local.LocalModelManager,
     private val chatGpt: com.androidharness.app.chatgpt.ChatGptAccounts,
     private val settings: SettingsRepository,
 ) {
@@ -39,7 +38,7 @@ class ProviderRepository(
     private val catalogRefreshLocks = java.util.concurrent.ConcurrentHashMap<String, Mutex>()
     private val automaticCatalogChecks = java.util.concurrent.ConcurrentHashMap<ProviderConfig, Long>()
 
-    val providers: Flow<List<ProviderConfig>> = kotlinx.coroutines.flow.combine(context.providerStore.data, localModels.installed, chatGpt.state) { prefs, installed, accounts ->
+    val providers: Flow<List<ProviderConfig>> = kotlinx.coroutines.flow.combine(context.providerStore.data, chatGpt.state) { prefs, accounts ->
         HarnessProvider.restoreModels(harnessModels(prefs))
         val saved = prefs[listKey]?.let { raw ->
             runCatching {
@@ -53,7 +52,7 @@ class ProviderRepository(
         }?.map { it.id }?.toSet().orEmpty()
         HarnessProvider.customModelIds = harnessCustom
         accounts.accounts.filter { it.connected && it.models.isNotEmpty() }.map { it.config() } +
-            listOf(HarnessProvider.config.copy(model = HarnessProvider.sanitize(saved.firstOrNull { it.id == HarnessProvider.ID }?.model, harnessCustom))) + saved.filterNot { it.id == HarnessProvider.ID || com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.id) || com.androidharness.app.local.LocalModelCatalog.isLocal(it.id) || it.baseUrl.startsWith("local://") } + localModels.configs(installed)
+            listOf(HarnessProvider.config.copy(model = HarnessProvider.sanitize(saved.firstOrNull { it.id == HarnessProvider.ID }?.model, harnessCustom))) + saved.filterNot { it.id == HarnessProvider.ID || com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.id) || it.id.startsWith("local-model:") || it.baseUrl.startsWith("local://") }
     }.combine(settings.settings) { available, saved ->
         ProviderListPreferences.apply(available.map { config ->
             if (com.androidharness.app.llm.ProviderHeaders.editable(config)) config.copy(headers = keys.providerHeaders(config.id)) else config
@@ -66,7 +65,6 @@ class ProviderRepository(
     suspend fun rename(id: String, name: String) {
         if (id == HarnessProvider.ID) return
         if (com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(id)) return
-        if (com.androidharness.app.local.LocalModelCatalog.isLocal(id)) return
         val clean = name.trim().take(80)
         require(clean.isNotEmpty()) { "Provider name cannot be empty." }
         if (current().none { it.id == id }) return
@@ -82,7 +80,7 @@ class ProviderRepository(
      * every model a provider offers without refetching on each open. Custom
      * models added by the user merge at the top of each list.
      */
-    val catalogs: Flow<Map<String, List<ModelEntry>>> = kotlinx.coroutines.flow.combine(context.providerStore.data, localModels.installed, chatGpt.state) { prefs, installed, accounts ->
+    val catalogs: Flow<Map<String, List<ModelEntry>>> = kotlinx.coroutines.flow.combine(context.providerStore.data, chatGpt.state) { prefs, accounts ->
         val catalogMap = prefs.asMap().asSequence()
             .filter { it.key.name.startsWith(CATALOG_PREFIX) }
             .mapNotNull { (key, value) ->
@@ -115,9 +113,6 @@ class ProviderRepository(
                 }
             }
 
-        localModels.configs(installed).forEach { config ->
-            catalogMap[config.id] = listOf(ModelEntry(config.model, reasoning = false, note = "On-device text chat"))
-        }
         catalogMap.keys.filter { com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it) }.forEach { catalogMap.remove(it) }
         accounts.accounts.filter { it.connected }.forEach { catalogMap[it.providerId] = it.models }
         catalogMap
@@ -129,7 +124,6 @@ class ProviderRepository(
     suspend fun refreshCatalog(providerId: String, automatic: Boolean = false): String? =
         catalogRefreshLocks.getOrPut(providerId) { Mutex() }.withLock {
             val provider = current().firstOrNull { it.id == providerId } ?: return@withLock "Provider unavailable"
-            if (com.androidharness.app.local.LocalModelCatalog.isLocal(providerId)) return@withLock null
             val connection = provider.copy(name = "", model = "", enabled = true)
             val now = System.nanoTime()
             if (automatic && automaticCatalogChecks[connection]?.let { now - it < 300_000_000_000L } == true)
@@ -206,7 +200,6 @@ class ProviderRepository(
 
     suspend fun addCustomModel(providerId: String, modelId: String, reasoning: Boolean? = null) {
         if (com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(providerId)) return
-        if (com.androidharness.app.local.LocalModelCatalog.isLocal(providerId)) return
         val clean = modelId.trim()
         if (clean.isBlank()) return
         context.providerStore.edit { prefs ->
@@ -230,7 +223,6 @@ class ProviderRepository(
      */
     suspend fun removeModel(providerId: String, modelId: String) {
         if (com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(providerId)) return
-        if (com.androidharness.app.local.LocalModelCatalog.isLocal(providerId)) return
         val clean = modelId.trim()
         if (clean.isEmpty()) return
         automaticCatalogChecks.keys.removeIf { it.id == providerId }
@@ -326,7 +318,6 @@ class ProviderRepository(
     private suspend fun updateConnection(config: ProviderConfig, saveKeys: () -> Unit) {
         automaticCatalogChecks.keys.removeIf { it.id == config.id }
         if (com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(config.id)) return
-        if (com.androidharness.app.local.LocalModelCatalog.isLocal(config.id)) return
         if (config.id == HarnessProvider.ID) {
             val custom = customModels(HarnessProvider.ID).map { it.id }.toSet()
             save(current().map { if (it.id == config.id) HarnessProvider.config.copy(model = HarnessProvider.sanitize(config.model, custom)) else it })
@@ -356,7 +347,6 @@ class ProviderRepository(
     suspend fun saveControls(config: ProviderConfig, pool: com.androidharness.app.llm.ProviderKeyPool?, proxy: com.androidharness.app.llm.ProviderProxy) {
         val live = current().firstOrNull { it.id == config.id }
         check(live != null && live.type == config.type && live.baseUrl == config.baseUrl) { "Provider connection changed. Reopen its controls." }
-        check(!com.androidharness.app.local.LocalModelCatalog.isLocal(config.id)) { "On-device models do not use provider controls." }
         keys.putProviderControls(config.id, if (com.androidharness.app.llm.ProviderHeaders.editable(config)) pool else null, proxy)
         automaticCatalogChecks.keys.removeIf { it.id == config.id }
         context.providerStore.edit { it[headersRevision] = (it[headersRevision] ?: 0L) + 1L }
@@ -365,10 +355,6 @@ class ProviderRepository(
     suspend fun delete(id: String) {
         automaticCatalogChecks.keys.removeIf { it.id == id }
         if (com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(id)) return
-        if (com.androidharness.app.local.LocalModelCatalog.isLocal(id)) {
-            localModels.remove(id.removePrefix(com.androidharness.app.local.LocalModelCatalog.PROVIDER_PREFIX))
-            return
-        }
         if (id == HarnessProvider.ID) return
         keys.removeKey(id)
         keys.putProviderHeaders(id, emptyList())
@@ -385,7 +371,6 @@ class ProviderRepository(
     fun apiKey(providerId: String): String? = when {
         com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(providerId) ->
             if (chatGpt.state.value.accounts.any { it.providerId == providerId && it.connected }) "managed-oauth" else null
-        com.androidharness.app.local.LocalModelCatalog.isLocal(providerId) -> "local"
         providerId == HarnessProvider.ID -> HarnessProvider.KEYLESS
         else -> keys.getKey(providerId)
     }
@@ -431,7 +416,7 @@ class ProviderRepository(
     private suspend fun current(): List<ProviderConfig> = providers.first()
 
     private suspend fun save(list: List<ProviderConfig>) {
-        val raw = json.encodeToString(ListSerializer(ProviderConfig.serializer()), list.filterNot { com.androidharness.app.local.LocalModelCatalog.isLocal(it.id) || com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.id) })
+        val raw = json.encodeToString(ListSerializer(ProviderConfig.serializer()), list.filterNot { it.id.startsWith("local-model:") || com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.id) })
         context.providerStore.edit {
             it[listKey] = raw
             // Header-only edits leave metadata JSON identical but must refresh collected connections.

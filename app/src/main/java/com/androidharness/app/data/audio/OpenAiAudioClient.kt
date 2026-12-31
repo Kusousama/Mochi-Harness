@@ -217,6 +217,8 @@ object OpenAiAudioClient {
             VoiceProtocol.ASSEMBLYAI ->
                 Result.failure(UnsupportedOperationException("AssemblyAI does not offer text to speech"))
             VoiceProtocol.EDGE -> EdgeTtsClient.synthesize(text, voice, speed, onForbidden = onEdgeForbidden)
+            VoiceProtocol.NVIDIA_RIVA -> Result.failure(UnsupportedOperationException(
+                "NVIDIA Riva gRPC is not bundled; use a Riva gateway as a custom OpenAI Audio endpoint."))
         }
     }
 
@@ -301,6 +303,7 @@ object OpenAiAudioClient {
         VoiceProtocol.DEEPGRAM -> DEMO_VOICES
         VoiceProtocol.ASSEMBLYAI -> emptyList()
         VoiceProtocol.EDGE -> VoicePresets.edgeVoices
+        VoiceProtocol.NVIDIA_RIVA -> emptyList()
     }
 
     /**

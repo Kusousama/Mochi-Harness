@@ -4,7 +4,6 @@ import android.net.Uri
 import com.androidharness.app.AppContainer
 import com.androidharness.app.llm.HarnessProvider
 import com.androidharness.app.llm.ProviderConfig
-import com.androidharness.app.local.LocalModelCatalog
 import com.androidharness.app.tools.mcp.McpServerConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -42,7 +41,7 @@ class BackupProvider(val config: ProviderConfig, val customModels: List<String> 
 /** Local models and device sign-ins are not portable API connections. */
 object SettingsBackupPolicy {
     private fun isLocal(config: ProviderConfig): Boolean =
-        LocalModelCatalog.isLocal(config.id) || config.baseUrl.startsWith("local://")
+        config.id.startsWith("local-model:") || config.baseUrl.startsWith("local://")
 
     fun canExport(config: ProviderConfig): Boolean =
         !isLocal(config) && !com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(config.id)
@@ -73,7 +72,7 @@ object SettingsBackupPolicy {
 
     fun exportSettings(settings: AppSettings, providerIds: Set<String>): AppSettings =
         filterSelections(settings) { id ->
-            id in providerIds && !LocalModelCatalog.isLocal(id) &&
+            id in providerIds && !id.startsWith("local-model:") &&
                 !com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(id)
         }.copy(
             pinnedSessions = emptySet(), archivedSessions = emptySet(), lastActiveSessionId = null,
@@ -87,7 +86,7 @@ object SettingsBackupPolicy {
     fun withoutLocalModels(file: SettingsBackupFile): SettingsBackupFile {
         val removedIds = file.providers.filter { isLocal(it.config) }.map { it.config.id }.toSet()
         return file.copy(
-            settings = filterSelections(file.settings) { !LocalModelCatalog.isLocal(it) && it !in removedIds }
+            settings = filterSelections(file.settings) { !it.startsWith("local-model:") && it !in removedIds }
                 .copy(localModelExperimental = false),
             providers = file.providers.filterNot { isLocal(it.config) },
         )
@@ -175,7 +174,7 @@ object SettingsBackupValidation {
             check(com.androidharness.app.llm.ProviderHeaders.error(it.headers) == null, SettingsBackupProblem.PROVIDER_HEADERS)
             check(!com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.config.id), SettingsBackupProblem.PROVIDERS)
             check(it.config.id.isNotBlank() && it.config.name.length in 1..200 && it.customModels.size <= 1000, SettingsBackupProblem.PROVIDERS)
-            check(!LocalModelCatalog.isLocal(it.config.id), SettingsBackupProblem.PROVIDERS)
+            check(!it.config.id.startsWith("local-model:"), SettingsBackupProblem.PROVIDERS)
             // Use the same URL parser as API requests. java.net.URI rejects valid
             // HTTP endpoints with Unicode or underscore hostnames, for example.
             val url = it.config.baseUrl.toHttpUrlOrNull()

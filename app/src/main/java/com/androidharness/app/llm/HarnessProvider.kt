@@ -245,7 +245,7 @@ object HarnessProvider {
             val baseUrl = if (wire == ProviderType.ANTHROPIC) BASE_URL.removeSuffix("/v1") else BASE_URL
             val routed = config.copy(type = wire, baseUrl = baseUrl)
             val routedOptions = if (options.cacheKey.isNullOrBlank()) {
-                options.copy(cacheKey = UUID.randomUUID().toString())
+                options.copy(cacheKey = StableCacheKey.fromPrefix(config.model, systemPrompt))
             } else options
             val http = if (key != null) keyedClient else client
             val provider = when (wire) {

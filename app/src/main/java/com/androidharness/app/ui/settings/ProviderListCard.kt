@@ -78,7 +78,6 @@ internal fun ProviderListCard(
                         Text(listOfNotNull(when {
                             provider.id == com.androidharness.app.llm.HarnessProvider.ID -> stringResource(R.string.settings_provider_kind_builtin)
                             com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(provider.id) -> "ChatGPT"
-                            com.androidharness.app.local.LocalModelCatalog.isLocal(provider.id) -> stringResource(R.string.settings_provider_kind_on_device)
                             provider.type == ProviderType.ANTHROPIC -> "Anthropic API"
                             provider.type == ProviderType.GEMINI -> "Gemini API"
                             else -> "API"

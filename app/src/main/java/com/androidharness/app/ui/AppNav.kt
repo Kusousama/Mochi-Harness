@@ -106,7 +106,6 @@ import com.androidharness.app.ui.common.TextButton
 fun AppNav(container: AppContainer) {
     androidx.compose.runtime.LaunchedEffect(container) { container.sessions.repairChatTitles() }
     val uiContext = androidx.compose.ui.platform.LocalContext.current
-    com.androidharness.app.ui.settings.LocalModelWarningDialog(container.localModels)
     val nav = rememberNavController()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()

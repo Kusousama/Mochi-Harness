@@ -76,13 +76,11 @@ fun ContextUsageContent(state: ChatUiState) {
     val scheme = MaterialTheme.colorScheme
     val used = state.contextUsed.toLong().coerceAtLeast(0)
     val provider = state.activeProvider
-    val local = provider?.let { com.androidharness.app.local.LocalModelCatalog.isLocal(it.id) } == true
     val learnedLimit = provider?.let { p -> state.effectiveModel?.let { m ->
         state.learnedContextLimits[com.androidharness.app.agent.TextFileWrites.modelKey(p.id, m)] } }
     val modelLimit = com.androidharness.app.agent.ChatContextPolicy.modelLimit(
         provider?.let { p -> state.catalogs[p.id]?.firstOrNull { it.id == state.effectiveModel }?.contextTokens }, learnedLimit)
-    val localLimit = if (local && state.taskControl.provider?.id == provider?.id) state.taskControl.maxContext else com.androidharness.app.agent.ChatContextPolicy.LIMIT
-    val max = (if (state.conversation.isChat) com.androidharness.app.agent.ChatContextPolicy.limit(localLimit, modelLimit, local)
+    val max = (if (state.conversation.isChat) com.androidharness.app.agent.ChatContextPolicy.limit(com.androidharness.app.agent.ChatContextPolicy.LIMIT, modelLimit, local = false)
         else com.androidharness.app.ui.chat.components.codeContextLimit(state)).toLong().coerceAtLeast(1)
     val fraction = (used.toFloat() / max.toFloat()).coerceIn(0f, 1f)
     val estimate = state.estimate
@@ -462,7 +460,7 @@ private fun sliceLabel(context: Context, slice: ContextBreakdown.Slice): String 
     ContextBreakdown.Part.MEMORY -> context.getString(R.string.context_part_memory)
     ContextBreakdown.Part.REPO_MAP -> context.getString(R.string.context_part_repo_map)
     ContextBreakdown.Part.TOOLS_BUILT_IN -> context.getString(R.string.context_part_tools_built_in, slice.count)
-    ContextBreakdown.Part.TOOLS_CODEGRAPH -> context.getString(R.string.context_part_tools_codegraph, slice.count)
+    ContextBreakdown.Part.TOOLS_GRAPHIFY -> context.getString(R.string.context_part_tools_codegraph, slice.count)
     ContextBreakdown.Part.TOOLS_MCP -> context.getString(R.string.context_part_tools_mcp, slice.detail, slice.count)
     ContextBreakdown.Part.USER -> context.getString(R.string.context_part_user)
     ContextBreakdown.Part.ASSISTANT -> context.getString(R.string.context_part_assistant)

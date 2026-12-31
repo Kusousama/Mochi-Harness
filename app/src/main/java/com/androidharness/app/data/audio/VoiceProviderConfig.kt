@@ -22,6 +22,9 @@ enum class VoiceProtocol(val label: String) {
      * it needs no key. [EdgeTtsClient] speaks this protocol.
      */
     EDGE("Edge"),
+
+    /** NVIDIA Riva over NVCF gRPC; configure an OpenAI-compatible Riva gateway as a custom endpoint. */
+    NVIDIA_RIVA("NVIDIA Riva"),
 }
 
 /**
@@ -73,6 +76,7 @@ object VoicePresets {
     const val ASSEMBLYAI = "assemblyai"
     /** Microsoft Edge's free online reader, reached through an OpenAI-compatible router. */
     const val EDGE = "edge"
+    const val NVIDIA_RIVA = "nvidia_riva"
 
     const val KEY_URL_GROQ = "https://console.groq.com/keys"
     const val KEY_URL_OPENAI = "https://platform.openai.com/api-keys"
@@ -188,6 +192,16 @@ object VoicePresets {
             supportsTts = false,
             keyUrl = KEY_URL_ASSEMBLYAI,
         ),
+        VoiceProviderConfig(
+            id = NVIDIA_RIVA,
+            name = "NVIDIA Riva",
+            protocol = VoiceProtocol.NVIDIA_RIVA,
+            baseUrl = "https://grpc.nvcf.nvidia.com:443",
+            sttModel = NvidiaRivaVoiceConfig.sttModels.first(),
+            ttsModel = NvidiaRivaVoiceConfig.ttsModels.first(),
+            ttsVoice = "English-US.Female-1",
+            keyUrl = NvidiaRivaVoiceConfig.KEY_URL,
+        ),
     )
 
     fun byId(id: String?): VoiceProviderConfig? =
@@ -200,6 +214,7 @@ object VoicePresets {
         DEEPGRAM -> deepgramSttModels
         ASSEMBLYAI -> assemblyAiSttModels
         ELEVENLABS -> elevenLabsSttModels
+        NVIDIA_RIVA -> NvidiaRivaVoiceConfig.sttModels
         else -> emptyList()
     }
 
@@ -211,6 +226,7 @@ object VoicePresets {
         ELEVENLABS -> elevenLabsTtsModels
         // The router wants an empty model id here; the voice carries the choice.
         EDGE -> listOf("")
+        NVIDIA_RIVA -> NvidiaRivaVoiceConfig.ttsModels
         else -> emptyList()
     }
 

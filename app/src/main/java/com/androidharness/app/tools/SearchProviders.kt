@@ -53,6 +53,9 @@ object SearchProviders {
         Info("marginalia", "Marginalia", Kind.FREE, "https://about.marginalia-search.com/article/api/",
             "independent index of small, non-commercial and personal sites; blogs, essays and niche topics",
             sharedKey = "public"),
+        Info("searxng", "SearXNG (local)", Kind.FREE, "https://github.com/searxng/searxng",
+            "self-hosted metasearch daemon over pip + virtualenv; no API key, runs at http://127.0.0.1:8888 or a URL saved as its key",
+            sharedKey = "local"),
     )
 
     /** Provider ids that hold saved keys. */

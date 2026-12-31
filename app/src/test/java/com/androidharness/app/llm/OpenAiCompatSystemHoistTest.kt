@@ -16,7 +16,8 @@ import org.junit.Test
  * Strict chat templates (Qwen3.5/3.6 on SGLang/vLLM) reject any request with a
  * role=system message after index 0. These tests pin the wire shape produced by
  * [OpenAiCompatProvider.buildRequestBody]: exactly one system message, at index 0,
- * with mid-history system notes folded into its text.
+ * whose bytes stay unchanged; mid-history system notes ride as user messages so
+ * the prompt prefix survives prompt caches.
  */
 class OpenAiCompatSystemHoistTest {
 
@@ -33,7 +34,7 @@ class OpenAiCompatSystemHoistTest {
         body["messages"]!!.jsonArray.map { it.jsonObject["role"]!!.jsonPrimitive.content }
 
     @Test
-    fun `system notes from history are folded into the leading prompt`() {
+    fun `system notes from history ride as user messages and keep the leading prompt byte-stable`() {
         val body = provider.buildRequestBody(
             config,
             "You are a test assistant.",
@@ -49,10 +50,12 @@ class OpenAiCompatSystemHoistTest {
         val roles = roles(body)
         assertEquals(1, roles.count { it == "system" })
         assertEquals("system", roles.first())
-        assertEquals(listOf("user", "assistant", "user"), roles.drop(1))
+        assertEquals(listOf("user", "assistant", "user", "user"), roles.drop(1))
         val leading = body["messages"]!!.jsonArray[0].jsonObject["content"]!!.jsonPrimitive.content
-        assertTrue(leading.startsWith("You are a test assistant."))
-        assertTrue(leading.contains("Compacted earlier: discussed the reactor."))
+        assertEquals("You are a test assistant.", leading)
+        val note = body["messages"]!!.jsonArray[3].jsonObject["content"]!!.jsonPrimitive.content
+        assertTrue(note.startsWith("[App note] "))
+        assertTrue(note.contains("Compacted earlier: discussed the reactor."))
     }
 
     @Test

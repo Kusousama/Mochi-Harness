@@ -139,8 +139,6 @@ object ThinkingSpecs {
             return if (levels.isEmpty()) automatic.copy(outputLimitManaged = true) else Spec(Style.EFFORT, levels,
                 defaultLevel = ChatGptThinking.selected(model, ThinkingLevel.OFF), outputLimitManaged = true)
         }
-        if (config.baseUrl.startsWith("local://") || com.androidharness.app.local.LocalModelCatalog.isLocal(config.id))
-            return Spec(Style.TOGGLE, listOf(ThinkingLevel.OFF, ThinkingLevel.HIGH))
         val model = config.model.substringAfterLast('/').lowercase()
         return when (config.type) {
             ProviderType.ANTHROPIC -> if (model.startsWith("claude-") && key != "deepseek") anthropic(model, entry) else {

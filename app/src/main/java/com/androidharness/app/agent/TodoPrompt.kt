@@ -2,6 +2,27 @@ package com.androidharness.app.agent
 
 /** Renders the live todo list for the system prompt. */
 object TodoPrompt {
+    /**
+     * Cache-stable variant: the nudge is a boolean ("has not been updated for
+     * a while"), never the per-round counter, so the rendered prompt bytes do
+     * not change every round and bust the model's prompt cache.
+     */
+    fun formatStable(items: List<TodoItem>, needsNudge: Boolean): String {
+        if (items.isEmpty()) return ""
+        return buildString {
+            append("Current task list (keep this updated via todo_write):\n")
+            for (item in items) {
+                append("- [").append(item.status.name.lowercase()).append("] ")
+                    .append(item.content).append('\n')
+            }
+            if (needsNudge && items.any { it.status != TodoItem.Status.COMPLETED }) {
+                append("Progress check: the task list has not been updated for several tool rounds. ")
+                append("Before more work, use todo_write to reflect completed milestones and the current in_progress task. ")
+                append("Only mark work completed when tool results support it; keep unfinished or failed work open.\n")
+            }
+        }
+    }
+
     fun format(items: List<TodoItem>, roundsWithoutUpdate: Int = 0): String {
         if (items.isEmpty()) return ""
         return buildString {

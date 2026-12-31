@@ -207,19 +207,6 @@ class HarnessEnvironmentDeviceTest {
         } finally { root.deleteRecursively() }
     }
 
-    @Test fun localMinimalContextDoesNotAcquireEnvironmentOrTools() = runBlocking {
-        val root = File(c.appContext.cacheDir, "minimal-environment-${System.nanoTime()}").apply { mkdirs() }
-        val requests = mutableListOf<Request>()
-        try {
-            val local = config.copy(id = "local-model:qwen-05b")
-            assertTrue(com.androidharness.app.local.LocalModelCatalog.isLocal(local.id))
-            run(engine(provider(requests), ToolRegistry(listOf(tool("read_file"))),
-                settings = AppSettings(localModelAgentContext = false)), FileFs(root), providerConfig = local)
-            assertTrue(requests.single().prompt.isEmpty())
-            assertTrue(requests.single().names.isEmpty())
-        } finally { root.deleteRecursively() }
-    }
-
     @Test fun nestedResearchGetsTheSameGuideWithItsOwnRestrictedToolList() = runBlocking {
         val root = File(c.appContext.cacheDir, "nested-environment-${System.nanoTime()}").apply { mkdirs() }
         val requests = mutableListOf<Request>()

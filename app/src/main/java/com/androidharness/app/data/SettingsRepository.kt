@@ -1342,7 +1342,7 @@ class SettingsRepository(private val context: Context) {
                 Keys.ASSISTANT_PROVIDER to Keys.ASSISTANT_MODEL,
                 Keys.PROMPT_IMPROVE_PROVIDER to Keys.PROMPT_IMPROVE_MODEL).forEach { (providerKey, modelKey) ->
                 val id = prefs[providerKey]
-                if (id != null && (com.androidharness.app.local.LocalModelCatalog.isLocal(id) || com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(id)) && id !in availableIds) {
+                if (id != null && (id.startsWith("local-model:") || com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(id)) && id !in availableIds) {
                     if (providerKey == Keys.ACTIVE_PROVIDER) {
                         prefs[providerKey] = com.androidharness.app.llm.HarnessProvider.ID
                     } else prefs.remove(providerKey)

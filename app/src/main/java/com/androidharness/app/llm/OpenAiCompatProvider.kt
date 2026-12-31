@@ -184,16 +184,14 @@ class OpenAiCompatProvider(
             val normalized = CompatHistory.normalize(messages).map {
                 com.androidharness.app.tools.ImageInspectionDelivery.update(it, it.imageData)
             }
-            val systemNotes = normalized
-                .filter { it.role == Role.SYSTEM }
-                .mapNotNull { it.text.takeIf { text -> text.isNotBlank() } }
-            val fullSystemPrompt = if (systemNotes.isEmpty()) systemPrompt
-                else buildString {
-                    if (systemPrompt.isNotBlank()) append(systemPrompt.trimEnd())
-                    append("\n\n[Notes recorded by the app earlier in this conversation]\n")
-                    append(systemNotes.joinToString("\n\n"))
-                }
-            val history = normalized.filter { it.role != Role.SYSTEM }
+            // Preserve messages[0] byte-for-byte so KV prefix caches survive notices:
+            // mid-chat system notes ride as user messages under the single system[0].
+            val fullSystemPrompt = systemPrompt
+            val history = normalized.mapNotNull { msg ->
+                if (msg.role == Role.SYSTEM) msg.text.takeIf { it.isNotBlank() }?.let { text ->
+                    msg.copy(role = Role.USER, text = "[App note] $text")
+                } else msg
+            }
             putJsonArray("messages") {
                 if ("openrouter.ai" in host && (config.model.contains("claude", true) || config.model.contains("anthropic", true))) {
                     add(buildJsonObject {

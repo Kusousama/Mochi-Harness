@@ -97,12 +97,6 @@ internal enum class SettingsPage(
         "subagent sub-agent sub agent model provider action tools permissions edit commands",
         onHome = false,
     ),
-    LOCAL_MODELS(
-        R.string.settings_page_local_models_title,
-        R.string.settings_page_local_models_desc,
-        R.string.settings_group_ai_models,
-        "offline hugging face gguf safetensors llama ram memory storage cpu download uninstall context input output vision images threads",
-    ),
     PLUGINS(
         R.string.pm_title, R.string.pm_description, R.string.settings_group_coding,
         "plugins marketplace discover installed npm github bundle install update uninstall hooks instructions skills mcp",
@@ -317,7 +311,7 @@ internal data class SettingsSearchEntry(
 internal val settingsHomePages = listOf(
     SettingsPage.LEARN,
     SettingsPage.ASSISTANT,
-    SettingsPage.MODELS, SettingsPage.CONNECTED_ACCOUNTS, SettingsPage.LOCAL_MODELS, SettingsPage.NINE_ROUTER,
+    SettingsPage.MODELS, SettingsPage.CONNECTED_ACCOUNTS, SettingsPage.NINE_ROUTER,
     SettingsPage.CHAT_OPTIONS, SettingsPage.CODING, SettingsPage.MEMORY, SettingsPage.VOICE, SettingsPage.LIVE_MODE,
     SettingsPage.SEARCH, SettingsPage.MCP, SettingsPage.GITHUB, SettingsPage.TELEGRAM,
     SettingsPage.APPEARANCE, SettingsPage.LANGUAGE, SettingsPage.RUMBLE,

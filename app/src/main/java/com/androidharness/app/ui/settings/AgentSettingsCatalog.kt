@@ -441,16 +441,6 @@ internal object AgentSettingsCatalog {
             SettingKind.Range(LiveModeSettings.MIN_SILENCE_MS.toDouble(), LiveModeSettings.MAX_SILENCE_MS.toDouble(), RangeUnit.MS, wholeNumber = true),
             "How long the user can stop talking before Live Mode answers.", R.string.live_settings_silence, "live voice conversation pause silence wait cut off",
             read = { it.liveMode.silenceMs.toString() }, write = { r, v -> r.updateLiveMode { m -> m.copy(silenceMs = v.toInt()) } }),
-        // Local models
-        AgentSetting("local_model_agent_context", R.string.settings_local_models_system_tools, SettingsPage.LOCAL_MODELS, SettingKind.Toggle,
-            "Give on-device models the Harness instructions and tools. Slower and heavier; off by default.",
-            keywords = "local model on device offline instructions tools slow memory",
-            sensitive = true, read = { it.localModelAgentContext.toString() }, write = { r, v -> r.setLocalModelAgentContext(bool(v)) }),
-        AgentSetting("local_model_experimental", R.string.local_experimental_title, SettingsPage.LOCAL_MODELS, SettingKind.Toggle,
-            "Experimental on-device model features. Turning them on shows a warning only the user can accept, so you can only turn them off.",
-            R.string.local_experimental_title, "local model on device experimental acceleration gpu npu",
-            userOnlyValues = setOf("true"),
-            read = { it.localModelExperimental.toString() }, write = { r, v -> r.setLocalModelExperimental(bool(v)) }),
         // Web search
         // Web search: one switch per provider. Every one that is on and has a key (or needs none) takes part.
         *com.androidharness.app.tools.SearchProviders.ids.map { id ->

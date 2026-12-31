@@ -139,9 +139,7 @@ fun ProvidersScreen(
                                 )
                             }
                         },
-                        onControls = if (com.androidharness.app.local.LocalModelCatalog.isLocal(provider.id)) null else {
-                            { controlsFor = provider; showControls = true }
-                        },
+                        onControls = { controlsFor = provider; showControls = true },
                         onEdit = {
                             editing = provider
                             showDialog = true

@@ -18,6 +18,8 @@ object VoiceGateway {
             VoiceProtocol.ASSEMBLYAI -> AssemblyAiClient.validateKey(provider.resolvedBaseUrl(), apiKey)
             // Edge needs no credential, so there is nothing to validate.
             VoiceProtocol.EDGE -> Result.success(Unit)
+            VoiceProtocol.NVIDIA_RIVA -> Result.failure(UnsupportedOperationException(
+                "NVIDIA Riva uses NVCF gRPC, which is not bundled; configure an OpenAI-compatible Riva gateway as a custom endpoint."))
         }
 
     /** Model ids the provider can serve, or the shipped preset list as a fallback. */
@@ -91,6 +93,8 @@ object VoiceGateway {
             Result.failure(UnsupportedOperationException("Cartesia does not offer speech to text"))
         VoiceProtocol.EDGE ->
             Result.failure(UnsupportedOperationException("Edge does not offer speech to text"))
+        VoiceProtocol.NVIDIA_RIVA ->
+            Result.failure(UnsupportedOperationException("NVIDIA Riva gRPC is not bundled; use a Riva gateway as a custom OpenAI Audio endpoint."))
     }
 
     suspend fun synthesizeCached(

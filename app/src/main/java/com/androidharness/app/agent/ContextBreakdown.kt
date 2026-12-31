@@ -18,7 +18,7 @@ data class ContextBreakdown(
 ) {
     enum class Part {
         CORE, SKILLS, ENVIRONMENT, INSTRUCTIONS, MEMORY, REPO_MAP,
-        TOOLS_BUILT_IN, TOOLS_CODEGRAPH, TOOLS_MCP,
+        TOOLS_BUILT_IN, TOOLS_GRAPHIFY, TOOLS_MCP,
         USER, ASSISTANT, TOOL_CALLS, TOOL_RESULTS, NOTES,
     }
 
@@ -121,7 +121,7 @@ data class ContextBreakdown(
                 val size = tool.description.length + tool.parametersJson.toString().length
                 val bucket = when {
                     tool.name.startsWith("mcp__") -> mcp.getOrPut(mcpServer(tool.name)) { Bucket() }
-                    tool.name.startsWith("codegraph_") -> codegraph
+                    tool.name.startsWith("graphify_") -> codegraph
                     else -> builtIn
                 }
                 bucket.chars += size
@@ -129,7 +129,7 @@ data class ContextBreakdown(
             }
             return buildList {
                 if (builtIn.count > 0) add(Slice(Part.TOOLS_BUILT_IN, builtIn.chars / 4, count = builtIn.count))
-                if (codegraph.count > 0) add(Slice(Part.TOOLS_CODEGRAPH, codegraph.chars / 4, count = codegraph.count))
+                if (codegraph.count > 0) add(Slice(Part.TOOLS_GRAPHIFY, codegraph.chars / 4, count = codegraph.count))
                 mcp.forEach { (server, b) -> add(Slice(Part.TOOLS_MCP, b.chars / 4, detail = server, count = b.count)) }
             }.sortedByDescending { it.tokens }
         }

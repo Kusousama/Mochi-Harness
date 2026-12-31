@@ -61,16 +61,16 @@ class ContextBreakdownTest {
     }
 
     @Test
-    fun `tools group into built-in, codegraph and one slice per mcp server`() {
+    fun `tools group into built-in, graphify and one slice per mcp server`() {
         val tools = listOf(
             schema("read_file"), schema("write_file"),
-            schema("codegraph_explore", 2000),
+            schema("graphify_explore", 2000),
             schema("mcp__github__list_issues", 1200), schema("mcp__github__get_issue", 1200),
             schema("mcp__notion__search", 400),
         )
         val groups = ContextBreakdown.groupTools(tools)
         assertEquals(2, groups.first { it.part == Part.TOOLS_BUILT_IN }.count)
-        assertEquals(1, groups.first { it.part == Part.TOOLS_CODEGRAPH }.count)
+        assertEquals(1, groups.first { it.part == Part.TOOLS_GRAPHIFY }.count)
         val github = groups.first { it.detail == "github" }
         assertEquals(Part.TOOLS_MCP, github.part)
         assertEquals(2, github.count)

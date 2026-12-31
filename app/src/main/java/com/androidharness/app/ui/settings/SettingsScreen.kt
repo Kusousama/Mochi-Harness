@@ -439,7 +439,7 @@ private fun SettingsScreenContent(
             )
         } else {
             key(page) {
-                val lazyPage = page == SettingsPage.LEARN || page == SettingsPage.LOCAL_MODELS || page == SettingsPage.CONFIGURATION || page == SettingsPage.PLUGINS
+                val lazyPage = page == SettingsPage.LEARN || page == SettingsPage.CONFIGURATION || page == SettingsPage.PLUGINS
                 val pageScroll = rememberScrollState()
                 val scroller = remember(pageScroll) { SettingsScroller(pageScroll) }
                 val reveal = remember(highlight) { settingsRevealFor(highlight) }
@@ -450,7 +450,7 @@ private fun SettingsScreenContent(
                             .then(if (page == SettingsPage.LEARN) Modifier else Modifier.padding(horizontal = 16.dp, vertical = 16.dp)),
                         verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
-                        if (page != SettingsPage.LEARN && page != SettingsPage.LOCAL_MODELS && page != SettingsPage.CONFIGURATION && page != SettingsPage.PLUGINS && page != SettingsPage.AGENT && page != SettingsPage.TELEGRAM && page != SettingsPage.STORAGE && page != SettingsPage.ENVIRONMENT) SettingsPageIntro(page)
+                        if (page != SettingsPage.LEARN && page != SettingsPage.CONFIGURATION && page != SettingsPage.PLUGINS && page != SettingsPage.AGENT && page != SettingsPage.TELEGRAM && page != SettingsPage.STORAGE && page != SettingsPage.ENVIRONMENT) SettingsPageIntro(page)
                     when (page) {
                         SettingsPage.LEARN -> learnState.SaveableStateProvider("guide") { com.androidharness.app.ui.learn.LearnSection(
                             lessonId = learnLessonId, query = learnQuery, category = learnCategory, savedOnly = learnSavedOnly,
@@ -557,7 +557,6 @@ private fun SettingsScreenContent(
                                 onSubagentsEnabled = { scope.launch { container.settings.setSubagentsEnabled(it) } },
                             )
                         }
-                        SettingsPage.LOCAL_MODELS -> LocalModelsSection(container, scrollContent = true)
                         SettingsPage.PLUGINS -> PluginManagerSection(container)
                         SettingsPage.CONFIGURATION -> ConfigurationSection(container)
                         SettingsPage.AGENT -> AgentSection(container, settings, scope)
@@ -604,7 +603,7 @@ private fun SettingsScreenContent(
                         SettingsPage.ABOUT -> AboutSection(container)
                         SettingsPage.SKILLS, SettingsPage.USAGE, SettingsPage.SETUP -> Unit
                     }
-                        if (page != SettingsPage.LEARN && page != SettingsPage.LOCAL_MODELS) Spacer(Modifier.height(16.dp))
+                        if (page != SettingsPage.LEARN) Spacer(Modifier.height(16.dp))
                     }
                 }
             }
@@ -861,21 +860,21 @@ private fun CodeIntelligenceSection(
     currentProject: ProjectEntity?,
 ) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
-    val codeGraphState by container.codeGraph.state.collectAsStateWithLifecycle()
-    val workspaceRun by container.codeGraph.workspaceState.collectAsStateWithLifecycle()
+    val codeGraphState by container.graphify.state.collectAsStateWithLifecycle()
+    val workspaceRun by container.graphify.workspaceState.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     val rootPath = workspace?.shellRoot?.absolutePath
     var indexRevision by remember(rootPath) { mutableStateOf(0) }
-    val indexed = remember(rootPath, indexRevision) { container.codeGraph.isIndexed(workspace) }
+    val indexed = remember(rootPath, indexRevision) { container.graphify.isIndexed(workspace) }
 
     LaunchedEffect(rootPath) {
-        container.codeGraph.refresh()
+        container.graphify.refresh()
         // Ask GitHub once per visit so the buttons can say what is actually
         // available instead of offering a blind "Update".
-        container.codeGraph.checkForUpdates()
+        container.graphify.checkForUpdates()
     }
 
-    SettingsHeader("CodeGraph")
+    SettingsHeader("Graphify")
     SettingsPanel(Modifier.fillMaxWidth().settingsAnchor(R.string.settings_search_codegraph_title)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -929,7 +928,7 @@ private fun CodeIntelligenceSection(
                 if (codeGraphState.version == null) {
                     Button(
                         enabled = !codeGraphState.busy,
-                        onClick = { scope.launch { container.codeGraph.installOrUpdate() } },
+                        onClick = { scope.launch { container.graphify.installOrUpdate() } },
                     ) { Text(stringResource(R.string.settings_codegraph_install)) }
                 } else {
                     // Only offer an update when a newer release actually exists;
@@ -937,17 +936,17 @@ private fun CodeIntelligenceSection(
                     if (codeGraphState.updateAvailable) {
                         Button(
                             enabled = !codeGraphState.busy,
-                            onClick = { scope.launch { container.codeGraph.installOrUpdate() } },
+                            onClick = { scope.launch { container.graphify.installOrUpdate() } },
                         ) { Text(stringResource(R.string.settings_codegraph_update_to, codeGraphState.latest.orEmpty())) }
                     } else {
                         OutlinedButton(
                             enabled = !codeGraphState.busy,
-                            onClick = { scope.launch { container.codeGraph.checkForUpdates() } },
+                            onClick = { scope.launch { container.graphify.checkForUpdates() } },
                         ) { Text(stringResource(R.string.settings_search_updates_title)) }
                     }
                     OutlinedButton(
                         enabled = !codeGraphState.busy,
-                        onClick = { scope.launch { container.codeGraph.uninstall() } },
+                        onClick = { scope.launch { container.graphify.uninstall() } },
                     ) { Text(stringResource(R.string.settings_action_uninstall)) }
                 }
             }
@@ -1038,7 +1037,7 @@ private fun CodeIntelligenceSection(
                     onClick = {
                         val current = workspace
                         scope.launch {
-                            container.codeGraph.initWorkspace(current)
+                            container.graphify.initWorkspace(current)
                             indexRevision++
                         }
                     },
@@ -1052,7 +1051,7 @@ private fun CodeIntelligenceSection(
                         onClick = {
                             val current = workspace
                             scope.launch {
-                                container.codeGraph.syncWorkspace(current)
+                                container.graphify.syncWorkspace(current)
                                 indexRevision++
                             }
                         },
@@ -1062,7 +1061,7 @@ private fun CodeIntelligenceSection(
                         onClick = {
                             val current = workspace
                             scope.launch {
-                                container.codeGraph.reindexWorkspace(current)
+                                container.graphify.reindexWorkspace(current)
                                 indexRevision++
                             }
                         },
@@ -1072,7 +1071,7 @@ private fun CodeIntelligenceSection(
                         onClick = {
                             val current = workspace
                             scope.launch {
-                                container.codeGraph.disableWorkspace(current)
+                                container.graphify.disableWorkspace(current)
                                 indexRevision++
                             }
                         },

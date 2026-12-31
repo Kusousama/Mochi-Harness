@@ -49,8 +49,7 @@ object ServerContext {
 
     /** The [known] key for [config], or null when its server is never probed. */
     fun keyFor(config: ProviderConfig): String? =
-        if (com.androidharness.app.local.LocalModelCatalog.isLocal(config.id) ||
-            config.type != ProviderType.OPENAI_COMPAT ||
+        if (config.type != ProviderType.OPENAI_COMPAT ||
             !OpenAiCompatProvider.isLocalHost(config.baseUrl)) null
         else propsUrl(config.baseUrl)
 

@@ -45,13 +45,7 @@ internal class ContextRing(
 
 @Composable
 private fun contextLimit(state: ChatUiState): Int {
-    // Local runs can use a smaller device-configured window than the global setting.
-    val localRun = state.activeProvider?.let { provider ->
-        com.androidharness.app.local.LocalModelCatalog.isLocal(provider.id) &&
-            state.taskControl.provider?.id == provider.id &&
-            state.taskControl.provider.model == state.effectiveModel
-    } == true
-    return (if (localRun) state.taskControl.maxContext else codeContextLimit(state)).coerceAtLeast(1)
+    return codeContextLimit(state).coerceAtLeast(1)
 }
 
 @Composable

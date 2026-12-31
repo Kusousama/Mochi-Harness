@@ -34,7 +34,6 @@ class HarnessApp : Application() {
     private val memoryScope = kotlinx.coroutines.CoroutineScope(SupervisorJob() + Dispatchers.IO)
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
-        com.androidharness.app.local.GpuDeliveryFactory.attach(this)
     }
     lateinit var container: AppContainer
         private set
@@ -60,13 +59,9 @@ class HarnessApp : Application() {
     }
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
-        if (::container.isInitialized && level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {
-            memoryScope.launch { container.localModels.releaseCachedModel() }
-        }
     }
     override fun onLowMemory() {
         super.onLowMemory()
-        if (::container.isInitialized) memoryScope.launch { container.localModels.releaseCachedModel() }
     }
 }
 
@@ -172,7 +167,6 @@ class AppContainer(val appContext: Context) {
         java.io.File(appContext.noBackupFilesDir, "editor-drafts"), editorScope)
     internal val editorTabs = com.androidharness.app.ui.files.EditorTabsStore(
         java.io.File(appContext.noBackupFilesDir, "editor-tabs"), editorScope)
-    val localModels = com.androidharness.app.local.LocalModelManager(appContext)
     val chatGpt = com.androidharness.app.chatgpt.ChatGptAccounts(keys::chatGptCredentials, keys::putChatGptCredentials,
         onConnected = { config ->
             settings.setActiveSelection(config.id, config.model)
@@ -184,16 +178,13 @@ class AppContainer(val appContext: Context) {
             }
                 .forEach { runManager.stopAndJoin(it) }
         })
-    val providers: ProviderRepository = ProviderRepository(appContext, keys, localModels, chatGpt, settings)
+    val providers: ProviderRepository = ProviderRepository(appContext, keys, chatGpt, settings)
 
     init {
         com.androidharness.app.llm.RotatingKeyProvider.pools = providers::controls
         ProviderFactory.chatGptProvider = com.androidharness.app.chatgpt.ChatGptProvider(chatGpt::accessToken,
             modelEntry = { id, model -> chatGpt.state.value.accounts.firstOrNull { it.providerId == id }?.models?.firstOrNull { it.id == model } })
         com.androidharness.app.llm.ModelCatalog.chatGptModels = { chatGpt.refreshModels(it) }
-        ProviderFactory.localProvider = com.androidharness.app.local.LocalModelProvider(localModels) {
-            settings.settings.first().localModelAgentContext
-        }
     }
     val screenshotPolicy = com.androidharness.app.data.ScreenshotPolicy()
 
@@ -250,7 +241,7 @@ class AppContainer(val appContext: Context) {
     val deviceAccess = com.androidharness.app.data.env.DeviceAccessManager(appContext, shizuku, linuxEnv,
         projectForSession = { sessions.session(it)?.projectId }, dhizuku = dhizuku)
     val shellRouter = com.androidharness.app.data.env.ShellTierRouter(appContext, shizuku, linuxEnv, deviceAccess)
-    val codeGraph = com.androidharness.app.data.env.CodeGraphManager(linuxEnv, shellRouter)
+    val graphify = com.androidharness.app.data.env.GraphifyManager(linuxEnv)
     private val deployScope = kotlinx.coroutines.CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     init {
@@ -346,7 +337,7 @@ class AppContainer(val appContext: Context) {
     )
     val browser = com.androidharness.app.browser.BrowserController(appContext, images)
     val registry = ToolRegistry.default(
-        fetchClient, todoStore, backgroundProcesses, linuxEnv, shizuku, shellRouter, skills, codeGraph,
+        fetchClient, todoStore, backgroundProcesses, linuxEnv, shizuku, shellRouter, skills, graphify, keyStore = keys,
         imageStore = images,
         browserController = browser,
         searchApi = { searchApiConfig },
@@ -377,7 +368,7 @@ class AppContainer(val appContext: Context) {
             manager = { automation },
         ),
     )
-    val mcp = com.androidharness.app.tools.mcp.McpManager(appContext, linuxEnv, keys, codeGraph, configuration)
+    val mcp = com.androidharness.app.tools.mcp.McpManager(appContext, linuxEnv, keys, graphify, configuration)
     val github = com.androidharness.app.github.GitHubAuth(BuildConfig.GITHUB_CLIENT_ID,
         keys::githubCredential, keys::putGitHubCredential, { refreshGitHubAuth() })
     fun routedProvider(): com.androidharness.app.llm.LlmProvider =
@@ -520,7 +511,7 @@ class AppContainer(val appContext: Context) {
             combine(settings.settings, providers.providers) { saved, available -> saved to available.map { it.id }.toSet() }
                 .collect { (saved, availableIds) ->
                     val selected = listOf(saved.activeProviderId, saved.planningProviderId, saved.executionProviderId, saved.subagentProviderId, saved.assistantProviderId)
-                    if (selected.any { it != null && (com.androidharness.app.local.LocalModelCatalog.isLocal(it) || com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it)) && it !in availableIds }) {
+                    if (selected.any { it != null && com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it) && it !in availableIds }) {
                         settings.clearMissingLocalProviderSelections(availableIds)
                     }
                 }

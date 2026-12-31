@@ -43,7 +43,7 @@ class McpManager(
     private val context: Context,
     private val linuxEnv: LinuxEnvironmentManager,
     private val keys: KeyStoreManager,
-    private val codeGraph: com.androidharness.app.data.env.CodeGraphManager? = null,
+    private val graphify: com.androidharness.app.data.env.GraphifyManager? = null,
     private val configuration: com.androidharness.app.config.HarnessConfigRepository? = null,
 ) {
 
@@ -455,11 +455,11 @@ class McpManager(
         try {
             val automaticCommandsAllowed = permissionMode == com.androidharness.app.agent.PermissionMode.FULL_ACCESS ||
                 snapshot.permissions.values.none { it in setOf("ask", "deny") }
-            if (automaticCommandsAllowed) codeGraph?.agentTools(workspace)?.let { tools.addAll(it) }
+            if (automaticCommandsAllowed) graphify?.agentTools(workspace)?.let { tools.addAll(it) }
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
-            android.util.Log.w("CodeGraph", "MCP startup failed; keeping CLI tools available", e)
+            android.util.Log.w("Graphify", "MCP startup failed; keeping CLI tools available", e)
         }
         if (configs.isEmpty()) return tools
 

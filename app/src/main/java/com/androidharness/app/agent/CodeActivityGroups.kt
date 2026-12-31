@@ -66,10 +66,10 @@ object CodeActivityGroups {
     }
 
     fun verb(name: String): Verb = when (name) {
-        "read_file", "file_info", "codegraph_node", "read_image", "read_logcat", "read_tool_output", "read_artifact",
+        "read_file", "file_info", "graphify_node", "read_image", "read_logcat", "read_tool_output", "read_artifact",
         "skill_view", "visual_guide", "git_diff", "git_log", "git_show", "git_status", "memory_read",
         "browser_read", "browser_screenshot", "browser_get_dom", "browser_get_logs", "browser_get_url", "file_history" -> Verb.READ
-        "grep", "search_files", "codegraph_explore", "codegraph_impact", "codegraph_affected", "pkg_search",
+        "grep", "search_files", "graphify_explore", "graphify_impact", "graphify_affected", "pkg_search",
         "app_settings_find" -> Verb.SEARCH
         "list_dir", "pkg_list", "skills_list", "bg_list" -> Verb.LIST
         "web_search", "web_fetch", "http_request", "github_api", "github_search", "github_file" -> Verb.WEB

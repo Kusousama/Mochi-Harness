@@ -51,6 +51,11 @@ object SearchKeyCheck {
             .header("Authorization", "Bearer $key")
             .post("""{"query":"android","max_results":1}""".toRequestBody("application/json".toMediaType()))
             .build()
+        "searxng" -> Request.Builder()
+            .url((key.trim().takeIf { it.startsWith("http://") || it.startsWith("https://") }
+                ?: SearxngSearchBackend.DEFAULT_BASE_URL).trimEnd('/') + "/search?q=android&format=json&categories=general")
+            .header("Accept", "application/json")
+            .build()
         else -> backend(provider, key)?.request(key, "android", 1, SearchOptions())
     }
 

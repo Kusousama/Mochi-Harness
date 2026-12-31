@@ -1600,7 +1600,7 @@ class ChatViewModel(
             if (provider.id == com.androidharness.app.llm.HarnessProvider.ID) c.providers.harnessApiKey()
             else provider.effectiveApiKey(c.providers.apiKey(provider.id))
         }
-        check(key.isNotBlank() || com.androidharness.app.local.LocalModelCatalog.isLocal(provider.id)) {
+        check(key.isNotBlank()) {
             c.appContext.getString(R.string.btw_error_no_key)
         }
         return c.runManager.coldSideContext(sid, provider, key, current.maxContextTokens)
@@ -2001,11 +2001,6 @@ class ChatViewModel(
             _state.update { it.copy(error = c.appContext.getString(R.string.ui_this_chat_s_provider_is_unavailable_choose)) }
             return false
         }
-        if (retryChoice == null && selectedProviderId != null && com.androidharness.app.local.LocalModelCatalog.isLocal(selectedProviderId) &&
-            s0.providers.none { it.id == selectedProviderId }) {
-            _state.update { it.copy(error = c.appContext.getString(R.string.ui_the_selected_local_model_was_removed_download)) }
-            return false
-        }
         // Separate planning/execution models: plan-mode runs use the planning
         // slot, everything else the execution one. A slot without a provider
         // falls back to the active provider, keeping its model override.
@@ -2119,9 +2114,6 @@ class ChatViewModel(
                 if (replacement != null) {
                     check(targetSession != null && targetSession == sessionId) { c.appContext.getString(R.string.ui_the_active_chat_changed) }
                 }
-                val localLimits = if (com.androidharness.app.local.LocalModelCatalog.isLocal(provider.id)) {
-                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.localModels.limits(provider.id.removePrefix(com.androidharness.app.local.LocalModelCatalog.PROVIDER_PREFIX)) }
-                } else null
                 val sid = c.runManager.startRun(
                     sessionId = boundSession,
                     text = payload,
@@ -2130,8 +2122,8 @@ class ChatViewModel(
                     apiKey = apiKey,
                     permissionMode = s0.permissionMode,
                     mode = if (s0.conversation.isChat) AgentMode.ACT else s0.mode,
-                    maxOutputTokens = localLimits?.output ?: s0.maxOutputTokens,
-                    maxContextTokens = localLimits?.context ?: s0.maxContextTokens,
+                    maxOutputTokens = s0.maxOutputTokens,
+                    maxContextTokens = s0.maxContextTokens,
                     thinking = s0.thinkingLevel,
                     maxIterations = s0.maxIterations,
                     workspaceOverride = runWorkspace,
@@ -2755,7 +2747,7 @@ class ChatViewModel(
                     if (provider.id == com.androidharness.app.llm.HarnessProvider.ID) c.providers.harnessApiKey()
                     else provider.effectiveApiKey(c.providers.apiKey(provider.id))
                 }
-                check(key.isNotBlank() || com.androidharness.app.local.LocalModelCatalog.isLocal(provider.id)) {
+                check(key.isNotBlank()) {
                     c.appContext.getString(R.string.prompt_improve_no_key)
                 }
                 val improved = com.androidharness.app.agent.PromptImprover.improve(

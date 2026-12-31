@@ -135,7 +135,7 @@ fun ProviderManagerSheet(
                                 onEnabledChange = { enabled -> scope.launch { onEnabledChange(provider.id, enabled) } },
                                 onMove = { onMove(provider.id, it, visibleIds) },
                                 onEdit = { editing = provider; showForm = true },
-                                onControls = if (com.androidharness.app.local.LocalModelCatalog.isLocal(provider.id)) null else onControls?.let { controls -> { controls(provider) } },
+                                onControls = onControls?.let { controls -> { controls(provider) } },
                                 onDelete = { selection.requestDelete(listOf(provider.id)) },
                                 onBrowseModels = { manageModelsFor = provider.id },
                                 onRename = { renaming = provider },

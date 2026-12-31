@@ -33,7 +33,6 @@ import com.androidharness.app.llm.ModelEntry
 import com.androidharness.app.llm.ModelsDev
 import com.androidharness.app.llm.RequestOptions
 import com.androidharness.app.llm.effectiveApiKey
-import com.androidharness.app.local.LocalModelCatalog
 import com.androidharness.app.ui.chat.FileAttachments
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -436,14 +435,11 @@ internal class AssistantController(private val context: Context, private val c: 
         } else text
 
         val prefs = models.settings
-        val local = if (LocalModelCatalog.isLocal(provider.id)) withContext(Dispatchers.IO) {
-            c.localModels.limits(provider.id.removePrefix(LocalModelCatalog.PROVIDER_PREFIX))
-        } else null
         return c.runManager.startRun(
             sessionId = sid, text = payload, imageRefs = images, config = config, apiKey = apiKey,
             permissionMode = prefs.permissionMode, mode = AgentMode.ACT,
-            maxOutputTokens = local?.output ?: prefs.maxOutputTokens,
-            maxContextTokens = local?.context ?: prefs.maxContextTokens,
+            maxOutputTokens = prefs.maxOutputTokens,
+            maxContextTokens = prefs.maxContextTokens,
             thinking = c.settings.settings.first().assistantThinking, maxIterations = prefs.maxIterations,
             workspaceOverride = c.workspace.forSession(sid), notifyOnFinish = false,
             replacementMessageId = replacement?.id,

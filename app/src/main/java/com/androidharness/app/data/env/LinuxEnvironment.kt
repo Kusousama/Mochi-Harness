@@ -1486,11 +1486,10 @@ class LinuxEnvironmentManager(
      * 30-60s untar and left the UI lagging.
      */
     fun packageSetHash(): String {
-        val codeGraphVersion = runCatching {
-            File(prefix, CODEGRAPH_VERSION_MARKER).readText().trim()
+        val graphifyVersion = runCatching {
+            File(prefix, ".harness-graphify-version").readText().trim()
         }.getOrDefault("")
-        val bundlePatchVersion = CodeGraphBundlePatches.VERSION
-        return ("v24-android-build-launchers-java-env-codegraph-p$bundlePatchVersion\n$codeGraphVersion\n" + installedPackages().sorted().joinToString("\n"))
+        return ("v25-android-build-launchers-java-env-graphify\n$graphifyVersion\n" + installedPackages().sorted().joinToString("\n"))
             .let { MessageDigest.getInstance("SHA-256").digest(it.toByteArray()).joinToString("") { b -> "%02x".format(b) } }
     }
 

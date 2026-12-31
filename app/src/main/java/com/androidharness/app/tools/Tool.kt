@@ -86,8 +86,9 @@ class ToolRegistry(private val tools: List<Tool>) {
             shizuku: com.androidharness.app.data.env.ShizukuManager,
             shellRouter: com.androidharness.app.data.env.ShellTierRouter,
             skills: com.androidharness.app.skills.SkillStore,
-            codeGraph: com.androidharness.app.data.env.CodeGraphManager,
+            graphify: com.androidharness.app.data.env.GraphifyManager,
             imageStore: com.androidharness.app.data.ImageStore? = null,
+            keyStore: com.androidharness.app.data.KeyStoreManager? = null,
             browserController: com.androidharness.app.browser.BrowserController? = null,
             searchApi: () -> com.androidharness.app.tools.SearchApiConfig? = { null },
             artifactLoader: ArtifactLoader? = null,
@@ -158,12 +159,16 @@ class ToolRegistry(private val tools: List<Tool>) {
                 SkillViewTool(skills),
                 SkillsListTool(skills),
                 SkillManageTool(skills),
-                CodeGraphExploreTool(codeGraph),
-                CodeGraphNodeTool(codeGraph),
-                CodeGraphImpactTool(codeGraph),
-                CodeGraphAffectedTool(codeGraph),
-                CodeGraphSyncTool(codeGraph),
+                GraphifyExploreTool(graphify),
+                GraphifyNodeTool(graphify),
+                GraphifyImpactTool(graphify),
+                GraphifyAffectedTool(graphify),
+                GraphifySyncTool(graphify),
+                GraphifyPathTool(graphify),
             )
+            if (keyStore != null) {
+                baseTools.add(AmdTokenFactoryOcrTool(httpClient, apiKey = { ToolKeyResolver.resolveAmdOcr(keyStore)?.key }))
+            }
             if (appSettings != null) {
                 val read: suspend () -> com.androidharness.app.data.AppSettings = { appSettings.settings.first() }
                 val skillNames: suspend () -> List<String> = { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { skills.list().map { it.name } } }

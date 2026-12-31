@@ -7,7 +7,7 @@ import org.junit.Test
 
 class HarnessEnvironmentPromptTest {
     @Test fun indexDescribesExactlyTheAttachedSchemasIncludingExtensions() {
-        val names = listOf("read_file", "shell", "skill_view", "github_api", "mcp__server__lookup", "codegraph_explore", "web_fetch", "remember", "task", "read_chat_text")
+        val names = listOf("read_file", "shell", "skill_view", "github_api", "mcp__server__lookup", "graphify_explore", "web_fetch", "remember", "task", "read_chat_text")
         val text = HarnessEnvironmentPrompt.toolIndex(names.map { ToolSchema(it, "fixture", JsonObject(emptyMap())) })
         val indexed = Regex("\"([^\"]+)\"").findAll(text).map { it.groupValues[1] }.toSet()
         assertEquals(names.toSet(), indexed)

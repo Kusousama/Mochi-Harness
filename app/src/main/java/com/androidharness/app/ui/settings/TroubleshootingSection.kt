@@ -147,8 +147,8 @@ internal fun TroubleshootingSection(container: AppContainer, onOpen: (SettingsPa
         color = MaterialTheme.colorScheme.onSurfaceVariant)
     DiagnosticCard(localizedOption(DiagnosticArea.PROVIDER.label), providerState,
         if (provider == null) uiContext.getString(R.string.ui_choose_a_provider_to_use_the_assistant) else "${provider.name}\n${localizedOption(catalog.detail)}") {
-        val local = provider?.let { com.androidharness.app.local.LocalModelCatalog.isLocal(it.id) } == true
-        if (provider != null && !local) TextButton(enabled = catalog != CatalogCheck.CHECKING, onClick = {
+        val local = false
+        if (provider != null) TextButton(enabled = catalog != CatalogCheck.CHECKING, onClick = {
             scope.launch {
                 catalog = CatalogCheck.CHECKING
                 try {
@@ -164,7 +164,7 @@ internal fun TroubleshootingSection(container: AppContainer, onOpen: (SettingsPa
                 catch (_: Exception) { catalog = CatalogCheck.FAILED }
             }
         }) { Text(stringResource(R.string.settings_troubleshooting_check_models)) }
-        TextButton(onClick = { onOpen(if (local) SettingsPage.LOCAL_MODELS else SettingsPage.MODELS) }) { Text(stringResource(R.string.settings_troubleshooting_manage_provider)) }
+        TextButton(onClick = { onOpen(SettingsPage.MODELS) }) { Text(stringResource(R.string.settings_troubleshooting_manage_provider)) }
     }
     ProviderDebugCard(container, onOpen)
     DiagnosticCard(uiContext.getString(R.string.ui_storage_access_required), states.getValue(DiagnosticArea.STORAGE),

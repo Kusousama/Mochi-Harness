@@ -80,7 +80,7 @@ object SideQuestion {
      */
     private val excluded = setOf(
         "ask_user", "create_artifact", "offer_code_handoff", "visual_guide", "doctor",
-        "http_request", "github_api", "codegraph_sync",
+        "http_request", "github_api", "graphify_sync",
         "task", "todo_write", "subagent_status", "subagent_wait", "subagent_stop",
     )
 

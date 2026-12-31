@@ -116,7 +116,6 @@ internal fun cacheMissCost(row: UsageEventEntity, price: ModelsDev.CachePrices?)
  */
 internal fun cachePricesFor(row: UsageEventEntity): ModelsDev.CachePrices? {
     row.inputPrice?.let { return ModelsDev.CachePrices(it, row.cacheReadPrice, row.cacheWritePrice) }
-    if (com.androidharness.app.local.LocalModelCatalog.isLocal(row.model)) return ModelsDev.CachePrices(0.0, 0.0, 0.0)
     val cost = ModelsDev.findCost(null, row.model) ?: return null
     return ModelsDev.CachePrices(cost.input, cost.cacheRead, cost.cacheWrite)
 }

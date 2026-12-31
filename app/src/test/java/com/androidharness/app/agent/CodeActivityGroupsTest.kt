@@ -14,7 +14,7 @@ class CodeActivityGroupsTest {
         ChatMessage(Role.ASSISTANT, text = text, thinking = thinking, toolCalls = calls.toList(), id = id)
 
     @Test fun `explore and change tools split into lanes`() {
-        listOf("read_file", "grep", "list_dir", "search_files", "codegraph_explore", "web_search", "git_diff", "recall")
+        listOf("read_file", "grep", "list_dir", "search_files", "graphify_explore", "web_search", "git_diff", "recall")
             .forEach { assertTrue(it, CodeActivityGroups.isExplore(call("x", it))) }
         listOf("write_file", "edit_file", "apply_patch", "shell", "delete_file", "move_file", "git_commit",
             "pkg_install", "task", "ask_user", "browser_click", "todo_write")

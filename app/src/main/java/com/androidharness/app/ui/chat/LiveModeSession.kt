@@ -96,7 +96,7 @@ class LiveModeSession(
                     if (provider.id == com.androidharness.app.llm.HarnessProvider.ID) c.providers.harnessApiKey()
                     else provider.effectiveApiKey(c.providers.apiKey(provider.id))
                 }
-                check(key.isNotBlank() || com.androidharness.app.local.LocalModelCatalog.isLocal(provider.id)) {
+                check(key.isNotBlank()) {
                     c.appContext.getString(R.string.btw_error_no_key)
                 }
                 val (ctx, chat) = c.runManager.liveContext(sessionId, provider, key, maxContextTokens, live.access)

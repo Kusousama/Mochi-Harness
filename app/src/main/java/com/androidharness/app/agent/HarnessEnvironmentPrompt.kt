@@ -19,7 +19,7 @@ internal object HarnessEnvironmentPrompt {
 
     fun family(name: String): String = when {
         name.startsWith("mcp__") -> "Connected MCP extensions"
-        name.startsWith("codegraph_") -> "CodeGraph"
+        name.startsWith("graphify_") -> "Graphify"
         name.startsWith("git_") || name.startsWith("github_") -> "Git and GitHub"
         name.startsWith("browser_") || name in setOf("web_fetch", "web_search", "http_request") -> "Web and browser"
         name.startsWith("skill") -> "Skills"

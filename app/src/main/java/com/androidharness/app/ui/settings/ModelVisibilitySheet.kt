@@ -55,8 +55,7 @@ fun ModelVisibilitySheet(
     var error by remember { mutableStateOf<String?>(null) }
     val provider = providers.firstOrNull { it.id == providerId } ?: providers.firstOrNull()
     val removableProvider = provider?.takeIf {
-        !com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.id) &&
-            !com.androidharness.app.local.LocalModelCatalog.isLocal(it.id)
+        !com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.id)
     }
     val available = provider?.let { ProviderModelSearch.models(it, catalogs[it.id].orEmpty()) }.orEmpty()
     val selected = provider?.let { p ->
